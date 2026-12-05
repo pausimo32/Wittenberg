@@ -83,6 +83,37 @@ def load_gate(path: Path | str | None = None) -> dict[str, Any]:
     return json.loads(Path(GATE_PATH if path is None else path).read_text("utf-8"))
 
 
+def roi_is_available(
+    calib: Mapping[str, Any] | None,
+    n_markers: int,
+    config: Mapping[str, Any] | None = None,
+    gate: Mapping[str, Any] | None = None,
+) -> bool:
+    """Rule 2 of §6 on its own: can a ROI be built for this frame at all?
+
+    `False` is exactly the `partial` case — `homography` mode with fewer markers than
+    `markers_required`. `assess` then returns before measuring anything, and no caller
+    may preprocess such a frame.
+
+    Ask it *before* preprocessing, never after. `preprocess_stages` will not refuse such a
+    frame: the homography comes from the *session* calibration, so it warps a plate that was
+    half out of shot as happily as any other, into 512x512 of something that is not the
+    plate. (`CalibrationError` fires on a missing or degenerate *calibration* — a different
+    failure, and the one that turns "preprocess everything up front" into a crashed ingest
+    on a session with no calibration at all.) The verdict itself is safe either way, since
+    the rule below runs first regardless; what is not safe is handing a caller a ROI for a
+    frame reported as having none.
+
+    Public so that a caller which wants to run the pipeline **once** and hand the result
+    to `assess` through `stages=` can ask, before computing anything, whether computing
+    it is possible. `assess` asks through this same function, so the rule has one home.
+    """
+    params = gate if gate is not None else load_gate()
+    if _roi_mode(calib, config) != ROI_MODE_HOMOGRAPHY:
+        return True
+    return n_markers >= int(params["markers_required"])
+
+
 def assess(
     image_rgba: np.ndarray,
     calib: Mapping[str, Any] | None,
@@ -98,10 +129,16 @@ def assess(
     raw frame — the gate does not detect them itself, so it stays pure and testable
     without a marker board.
 
-    `stages` is the already-computed pipeline, for the one caller that has it.
-    `/api/predict` runs `preprocess_stages` to produce its answer, and `docs/05` §3
-    forbids running it a second time to measure the same image; ingest passes nothing
-    and the gate computes its own. It is a shortcut, never a different measurement.
+    `stages` is the already-computed pipeline, for the callers that have it. `/api/predict`
+    runs `preprocess_stages` to produce its answer and `docs/05` §3 forbids running it a
+    second time to measure the same image; ingest has to keep the stages of an accepted
+    frame anyway, so it runs the pipeline itself and passes them here too. Omitting it is
+    still supported and the gate then computes its own. It is a shortcut, never a
+    different measurement: the arrays are the ones this function would have produced.
+
+    Callers that want to supply `stages` must ask `roi_is_available` first, and pass
+    nothing when it says no: rule 2 below rejects the frame before any ROI exists, and
+    preprocessing it anyway would produce a warp of the wrong pixels rather than an error.
     """
     params = gate if gate is not None else load_gate()
     mode = _roi_mode(calib, config)
@@ -109,7 +146,7 @@ def assess(
 
     # Rule 2 first — see the module docstring. Never a silent fallback to center_crop:
     # `docs/02` §6 requires such a frame to be rejected as `partial`.
-    if mode == ROI_MODE_HOMOGRAPHY and n_markers < int(params["markers_required"]):
+    if not roi_is_available(calib, n_markers, config, params):
         return GateResult(QUALITY_PARTIAL, "partial", metrics)
 
     stages = preprocess_stages(image_rgba, calib, config) if stages is None else stages

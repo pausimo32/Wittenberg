@@ -19,6 +19,16 @@ Never invent a Catalan physics term — if it is missing here, add it here first
 | pitch | to | tono | perceptual |
 | frequency | freqüència | frecuencia | dieresis on the ü |
 | plate | placa | placa | |
+| natural frequency | freqüència pròpia | frecuencia propia | of a mode; see "resonant frequency" |
+| free edge | vora lliure | borde libre | a Chladni plate's edges |
+| simply supported edge | vora simplement recolzada | borde simplemente apoyado | the case the textbook formula assumes |
+| clamped edge | vora encastada | borde empotrado | |
+| boundary conditions | condicions de contorn | condiciones de contorno | in UI copy say how the edges are held: "contorn" also names an image edge here |
+| flexural rigidity | rigidesa a la flexió | rigidez a flexión | *D* in the plate formula |
+| Young's modulus | mòdul de Young | módulo de Young | |
+| continuum mechanics | mecànica de medis continus | mecánica de medios continuos | no article |
+| biharmonic operator | operador biharmònic | operador biarmónico | |
+| steady state | règim estacionari | régimen estacionario | |
 | granular material | material granular | material granular | |
 | sand / semolina / salt | sorra / sèmola / sal | arena / sémola / sal | |
 | oscillator | oscil·lador | oscilador | **punt volat**: l·l |
@@ -59,6 +69,9 @@ Never invent a Catalan physics term — if it is missing here, add it here first
 | edge density | densitat de contorns | densidad de contornos | in the interior, not the border |
 | yield | rendiment | rendimiento | accepted / total, a reported result |
 | split (train/val/test) | partició | partición | by session, never random |
+| data leakage | fuita de dades | fuga de datos | what a random split causes here: near-duplicate frames of one session on both sides of the partition |
+| class (frequency class) | classe | clase | one of the six entries in `config/classes.json`; the label the model predicts |
+| class index | índex de classe | índice de clase | the integer a checkpoint stores instead of a frequency |
 | provenance | procedència | procedencia | real capture vs `SYNTH-*` |
 | grain mass | massa de gra | masa de grano | grams |
 | lighting | il·luminació | iluminación | `lamp_diffuse` / `lamp_grazing` / `ambient` = llum difusa / llum rasant / llum ambient |

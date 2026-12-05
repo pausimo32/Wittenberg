@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
     content="Wittenberg — Identification visuelle de fréquences sonores par motifs de Chladni et apprentissage automatique.">
-  <title>Wittenberg — Motifs de Chladni &amp; Fréquences Sonores</title>
+  <title data-i18n="page.title.index">Wittenberg — Motifs de Chladni et fréquences sonores</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="assets/isotype.svg" type="image/svg+xml">
 </head>
@@ -16,9 +16,9 @@
   <!-- ═══════════════════════════════════════════════════════════════
      NAVIGATION
 ════════════════════════════════════════════════════════════════ -->
-  <nav class="nav" role="navigation" aria-label="Navigation principale">
+  <nav class="nav" role="navigation" aria-label="Navigation principale" data-i18n-aria="nav.aria">
     <div class="nav-inner">
-      <a href="index.html" class="nav-logo" aria-label="Wittenberg — Accueil">
+      <a href="index.html" class="nav-logo" aria-label="Wittenberg — Accueil" data-i18n-aria="nav.logo_aria">
         <img class="imagotype" src="assets/imagotip4-white.svg" alt="" aria-hidden="true">
       </a>
 
@@ -30,7 +30,7 @@
         <a href="apropos.html" class="nav-link" role="menuitem" data-i18n="nav.about">À propos</a>
       </div>
 
-      <div class="lang-selector" role="group" aria-label="Sélection de la langue">
+      <div class="lang-selector" role="group" aria-label="Langue" data-i18n-aria="lang.label">
         <button class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
         <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
         <button class="lang-btn" data-lang="ca" aria-pressed="false">CA</button>
@@ -38,7 +38,7 @@
 
       <a href="analyseur.html" class="nav-cta" data-i18n="nav.cta">Analyser un motif →</a>
 
-      <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false"
+      <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Ouvrir le menu" data-i18n-aria="nav.menu_aria" aria-expanded="false"
         aria-controls="nav-mobile-menu">
         <span></span><span></span><span></span>
       </button>
@@ -54,7 +54,7 @@
     <a href="analyseur.html" class="btn btn-primary btn-sm" style="margin-top:.75rem;display:inline-flex;"
       role="menuitem" data-i18n="nav.cta">Analyser un motif →</a>
     <div class="lang-selector-mobile">
-      <div class="lang-selector" role="group" aria-label="Sélection de la langue">
+      <div class="lang-selector" role="group" aria-label="Langue" data-i18n-aria="lang.label">
         <button class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
         <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
         <button class="lang-btn" data-lang="ca" aria-pressed="false">CA</button>
@@ -76,18 +76,11 @@
 
     <div class="hero-content container">
       <div class="fade-in">
-        <div class="hero-eyebrow" data-i18n="index.hero.eyebrow">Projet TDR — Physique &amp; Informatique</div>
+        <div class="hero-eyebrow" data-i18n="index.hero.eyebrow">Projet TDR — Physique, informatique et didactique</div>
 
-        <h1 class="hero-title" id="hero-title" data-i18n-html="index.hero.title">
-          Identifier les fréquences<br>
-          à travers les <span>motifs de Chladni</span>
-        </h1>
+        <h1 class="hero-title" id="hero-title" data-i18n-html="index.hero.title">Identifier les fréquences<br>à travers les <span>motifs de Chladni</span></h1>
 
-        <p class="hero-desc" data-i18n="index.hero.desc">
-          Wittenberg est un outil de recherche visuelle qui analyse la structure
-          géométrique des motifs formés par les grains sur une plaque vibrante
-          et propose une estimation de la fréquence sonore à l'origine du phénomène.
-        </p>
+        <p class="hero-desc" data-i18n="index.hero.desc">Wittenberg analyse la photo d'une plaque vibrante couverte de sable, lit la géométrie des lignes que dessinent les grains et estime la fréquence sonore qui les a produites. C'est aussi un support pour expliquer les ondes à des personnes qui n'ont jamais étudié la physique.</p>
 
         <div class="hero-actions">
           <a href="analyseur.html" class="btn btn-accent btn-lg">
@@ -98,21 +91,20 @@
             </svg>
             <span data-i18n="index.hero.btn_analyse">Analyser un motif</span>
           </a>
-          <a href="#comment-ca-fonctionne" class="btn btn-outline-white btn-lg" data-i18n="index.hero.btn_how">Comment
-            ça fonctionne</a>
+          <a href="#comment-ca-fonctionne" class="btn btn-outline-white btn-lg" data-i18n="index.hero.btn_how">Comment ça fonctionne</a>
         </div>
 
         <div class="hero-stats">
           <div>
-            <span class="hero-stat-value">13</span>
+            <span class="hero-stat-value" id="stat-classes">—</span>
             <span class="hero-stat-label" data-i18n="index.hero.stat_classes">Classes de fréquences</span>
           </div>
           <div>
             <span class="hero-stat-value">CNN</span>
-            <span class="hero-stat-label" data-i18n="index.hero.stat_arch">Architecture cible</span>
+            <span class="hero-stat-label" data-i18n="index.hero.stat_arch">Réseau convolutif conçu pour le projet</span>
           </div>
           <div>
-            <span class="hero-stat-value">224×</span>
+            <span class="hero-stat-value">128×</span>
             <span class="hero-stat-label" data-i18n="index.hero.stat_res">Résolution d'entrée (px)</span>
           </div>
         </div>
@@ -127,7 +119,7 @@
             <!-- Badge -->
             <div
               style="position:absolute;bottom:1.25rem;left:50%;transform:translateX(-50%);display:flex;gap:.5rem;white-space:nowrap;">
-              <span class="badge badge-accent" style="font-size:.7rem;">Mode (2,3) — 660 Hz</span>
+              <span class="badge badge-accent" style="font-size:.7rem;" data-i18n="sim.mode_badge">Mode (2,3) — simulation</span>
             </div>
           </div>
           <!-- Annotations -->
@@ -154,15 +146,11 @@
   <!-- ═══════════════════════════════════════════════════════════════
      BANDE D'INTRODUCTION
 ════════════════════════════════════════════════════════════════ -->
-  <section class="section-sm" style="background:var(--c-primary);" aria-label="Présentation du projet">
+  <section class="section-sm" style="background:var(--c-primary);" aria-label="Présentation du projet" data-i18n-aria="index.intro_aria">
     <div class="container">
       <div class="flex items-center justify-between flex-wrap gap-4">
         <p style="color:rgba(255,255,255,.85);font-size:1rem;max-width:600px;line-height:1.6;"
-          data-i18n-html="index.intro.text">
-          <strong style="color:#fff;">Ernst Chladni</strong> (1756–1827), physicien né à Wittenberg, a mis en évidence
-          que la vibration d'une plaque produit des figures géométriques caractéristiques. Ce projet utilise la vision
-          par ordinateur et l'apprentissage automatique pour inverser ce processus.
-        </p>
+          data-i18n-html="index.intro.text"><strong style="color:#fff;">Ernst Chladni</strong> (1756–1827), physicien né à Wittenberg, a mis en évidence que la vibration d'une plaque produit des figures géométriques caractéristiques. Ce projet utilise la vision par ordinateur et l'apprentissage automatique pour inverser ce processus.</p>
         <div class="flex gap-3 flex-wrap">
           <span class="badge badge-dark" data-i18n="index.intro.badge1">Physique des ondes</span>
           <span class="badge badge-dark" data-i18n="index.intro.badge2">Vision par ordinateur</span>
@@ -180,12 +168,8 @@
       <div class="text-center" style="max-width:640px;margin:0 auto 4rem;">
         <div class="section-eyebrow justify-center" style="justify-content:center;" data-i18n="index.howto.eyebrow">
           Comment ça fonctionne</div>
-        <h2 class="section-title" id="howto-title" data-i18n="index.howto.title">Du son au motif, du motif à la
-          fréquence</h2>
-        <p class="section-subtitle mx-auto" data-i18n="index.howto.subtitle">
-          Wittenberg inverse le processus physique : là où Chladni observait les motifs produits par un son connu,
-          l'application prédit la fréquence à partir d'un motif observé.
-        </p>
+        <h2 class="section-title" id="howto-title" data-i18n="index.howto.title">Du son au motif, du motif à la fréquence</h2>
+        <p class="section-subtitle mx-auto" data-i18n="index.howto.subtitle">Wittenberg inverse le processus physique : là où Chladni observait les motifs produits par un son connu, l'application prédit la fréquence à partir d'un motif observé.</p>
       </div>
 
       <!-- Steps -->
@@ -198,9 +182,7 @@
           <div style="padding-bottom:2rem;">
             <h3 style="font-family:var(--font-serif);font-size:1.25rem;color:var(--c-dark);margin-bottom:.5rem;"
               data-i18n="index.howto.s1_title">Expérience physique</h3>
-            <p style="color:var(--c-text-muted);line-height:1.7;" data-i18n="index.howto.s1_desc">Une fréquence sonore
-              est appliquée à une plaque vibrante couverte de sel fin. Les grains migrent vers les lignes nodales (zones
-              de vibration nulle) et forment un motif géométrique caractéristique.</p>
+            <p style="color:var(--c-text-muted);line-height:1.7;" data-i18n="index.howto.s1_desc">On applique une fréquence sonore à une plaque couverte de sable fin. À la résonance, la plaque vibre selon un mode : les grains quittent les zones qui bougent le plus (les ventres) et s'accumulent sur les lignes nodales, là où la plaque reste immobile.</p>
           </div>
         </div>
 
@@ -212,9 +194,7 @@
           <div style="padding-bottom:2rem;">
             <h3 style="font-family:var(--font-serif);font-size:1.25rem;color:var(--c-dark);margin-bottom:.5rem;"
               data-i18n="index.howto.s2_title">Capture de l'image</h3>
-            <p style="color:var(--c-text-muted);line-height:1.7;" data-i18n="index.howto.s2_desc">Une photo du motif est
-              prise sous des conditions contrôlées : caméra fixe, éclairage constant, quantité de sel identique. La
-              reproductibilité est essentielle pour l'entraînement du modèle.</p>
+            <p style="color:var(--c-text-muted);line-height:1.7;" data-i18n="index.howto.s2_desc">Un iPhone fixé sur un support zénithal photographie la plaque, mise au point et exposition verrouillées pour toute la session de capture. Quatre marqueurs ArUco collés aux coins de la plaque permettront ensuite de la redresser.</p>
           </div>
         </div>
 
@@ -226,9 +206,7 @@
           <div style="padding-bottom:2rem;">
             <h3 style="font-family:var(--font-serif);font-size:1.25rem;color:var(--c-dark);margin-bottom:.5rem;"
               data-i18n="index.howto.s3_title">Prétraitement de l'image</h3>
-            <p style="color:var(--c-text-muted);line-height:1.7;" data-i18n="index.howto.s3_desc">L'image est
-              redimensionnée, convertie en niveaux de gris et normalisée en contraste. Cette étape standardise l'entrée
-              du modèle et élimine les variations d'éclairage mineures.</p>
+            <p style="color:var(--c-text-muted);line-height:1.7;" data-i18n="index.howto.s3_desc">La plaque est redressée en un carré de 512 × 512 px, passée en niveaux de gris, son contraste égalisé (CLAHE) et le grain du capteur lissé. Le filtre de Canny ne garde alors que les lignes nodales, puis l'image est réduite à 128 × 128 px. Le même code prépare les images d'entraînement et celles de l'analyseur.</p>
           </div>
         </div>
 
@@ -240,9 +218,7 @@
           <div style="padding-bottom:2rem;">
             <h3 style="font-family:var(--font-serif);font-size:1.25rem;color:var(--c-dark);margin-bottom:.5rem;"
               data-i18n="index.howto.s4_title">Inférence par réseau de neurones</h3>
-            <p style="color:var(--c-text-muted);line-height:1.7;" data-i18n="index.howto.s4_desc">Un réseau de neurones
-              convolutif (CNN), entraîné sur la base de données d'images étiquetées, classifie le motif et produit un
-              vecteur de probabilités par classe de fréquence.</p>
+            <p style="color:var(--c-text-muted);line-height:1.7;" data-i18n="index.howto.s4_desc">Un réseau de neurones convolutif conçu pour ce projet lit la carte de contours avec six couches de convolution : les premières voient un bout de ligne, les dernières un quart du côté de la plaque. Il donne une probabilité par classe de fréquence, sur le processeur de n'importe quel ordinateur, en une douzaine de millisecondes.</p>
           </div>
         </div>
 
@@ -253,9 +229,7 @@
           <div>
             <h3 style="font-family:var(--font-serif);font-size:1.25rem;color:var(--c-dark);margin-bottom:.5rem;"
               data-i18n="index.howto.s5_title">Affichage du résultat</h3>
-            <p style="color:var(--c-text-muted);line-height:1.7;" data-i18n="index.howto.s5_desc">La fréquence estimée
-              s'affiche avec son niveau de confiance. Si la confiance est faible, le système signale l'ambiguïté et
-              présente les trois hypothèses les plus probables.</p>
+            <p style="color:var(--c-text-muted);line-height:1.7;" data-i18n="index.howto.s5_desc">Le résultat s'affiche en trois niveaux : « Probablement X », « Ce pourrait être A ou B », ou « Je ne sais pas assez ». Une carte Grad-CAM montre où le réseau a regardé, et les treize étapes du traitement peuvent être revues une à une.</p>
           </div>
         </div>
       </div>
@@ -268,8 +242,7 @@
   <section class="section section-alt" aria-labelledby="concepts-title">
     <div class="container">
       <div class="text-center" style="max-width:640px;margin:0 auto 3rem;">
-        <div class="section-eyebrow" style="justify-content:center;" data-i18n="index.concepts.eyebrow">Fondements
-          scientifiques</div>
+        <div class="section-eyebrow" style="justify-content:center;" data-i18n="index.concepts.eyebrow">Fondements scientifiques</div>
         <h2 class="section-title" id="concepts-title" data-i18n="index.concepts.title">Concepts clés</h2>
       </div>
 
@@ -284,9 +257,7 @@
           </div>
           <h3 style="font-family:var(--font-serif);font-size:1.125rem;color:var(--c-dark);margin-bottom:.5rem;"
             data-i18n="index.concepts.freq_title">Fréquence sonore</h3>
-          <p style="font-size:.9375rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="index.concepts.freq_desc">
-            Nombre d'oscillations par seconde (Hz). Détermine la hauteur du son et, sur une plaque vibrante, la
-            géométrie du motif formé.</p>
+          <p style="font-size:.9375rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="index.concepts.freq_desc">Nombre d'oscillations par seconde (Hz). Détermine la hauteur du son et, sur une plaque vibrante, la géométrie du motif formé.</p>
         </div>
 
         <!-- Résonance -->
@@ -301,9 +272,7 @@
           </div>
           <h3 style="font-family:var(--font-serif);font-size:1.125rem;color:var(--c-dark);margin-bottom:.5rem;"
             data-i18n="index.concepts.res_title">Résonance</h3>
-          <p style="font-size:.9375rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="index.concepts.res_desc">
-            Phénomène par lequel un objet vibre avec une amplitude maximale à certaines fréquences naturelles. Chaque
-            fréquence propre génère un mode de vibration distinct.</p>
+          <p style="font-size:.9375rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="index.concepts.res_desc">Phénomène par lequel un objet vibre avec une amplitude maximale à certaines fréquences naturelles. Chaque fréquence propre génère un mode de vibration distinct.</p>
         </div>
 
         <!-- Ondes stationnaires -->
@@ -317,9 +286,7 @@
           <h3 style="font-family:var(--font-serif);font-size:1.125rem;color:var(--c-dark);margin-bottom:.5rem;"
             data-i18n="index.concepts.waves_title">Ondes stationnaires</h3>
           <p style="font-size:.9375rem;color:var(--c-text-muted);line-height:1.7;"
-            data-i18n="index.concepts.waves_desc">Superposition de deux ondes progressives de même fréquence et
-            amplitude se propageant en sens opposés. Produit des zones fixes d'amplitude nulle (nœuds) et maximale
-            (ventres).</p>
+            data-i18n="index.concepts.waves_desc">Superposition de deux ondes progressives de même fréquence et amplitude se propageant en sens opposés. Produit des zones fixes d'amplitude nulle (nœuds) et maximale (ventres).</p>
         </div>
 
         <!-- Nœuds -->
@@ -334,9 +301,7 @@
           <h3 style="font-family:var(--font-serif);font-size:1.125rem;color:var(--c-dark);margin-bottom:.5rem;"
             data-i18n="index.concepts.nodes_title">Nœuds &amp; ventres</h3>
           <p style="font-size:.9375rem;color:var(--c-text-muted);line-height:1.7;"
-            data-i18n-html="index.concepts.nodes_desc">Les <strong>nœuds</strong> sont les points de vibration nulle où
-            les grains s'accumulent. Les <strong>ventres</strong> sont les zones d'amplitude maximale, d'où les grains
-            sont expulsés.</p>
+            data-i18n-html="index.concepts.nodes_desc">Les <strong>nœuds</strong> sont les points de vibration nulle où les grains s'accumulent. Les <strong>ventres</strong> sont les zones d'amplitude maximale, d'où les grains sont expulsés.</p>
         </div>
 
         <!-- Figures de Chladni -->
@@ -351,9 +316,7 @@
           <h3 style="font-family:var(--font-serif);font-size:1.125rem;color:var(--c-dark);margin-bottom:.5rem;"
             data-i18n="index.concepts.chladni_title">Figures de Chladni</h3>
           <p style="font-size:.9375rem;color:var(--c-text-muted);line-height:1.7;"
-            data-i18n="index.concepts.chladni_desc">Motifs visibles formés par les grains sur une plaque vibrante.
-            Chaque mode (m,n) produit une figure unique dépendant de la géométrie de la plaque et de la fréquence
-            appliquée.</p>
+            data-i18n="index.concepts.chladni_desc">Motifs visibles formés par les grains sur une plaque vibrante. Chaque mode (m,n) produit une figure unique dépendant de la géométrie de la plaque et de la fréquence appliquée.</p>
         </div>
 
         <!-- CNN -->
@@ -369,9 +332,7 @@
           </div>
           <h3 style="font-family:var(--font-serif);font-size:1.125rem;color:var(--c-dark);margin-bottom:.5rem;"
             data-i18n="index.concepts.cnn_title">Réseau convolutif (CNN)</h3>
-          <p style="font-size:.9375rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="index.concepts.cnn_desc">
-            Architecture d'apprentissage profond spécialisée dans l'analyse d'images. Elle extrait automatiquement les
-            caractéristiques visuelles des motifs pour les classifier selon la fréquence.</p>
+          <p style="font-size:.9375rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="index.concepts.cnn_desc">Architecture d'apprentissage profond spécialisée dans les images. À partir d'exemples étiquetés, elle apprend seule quels détails des lignes nodales distinguent une fréquence d'une autre.</p>
         </div>
       </div>
     </div>
@@ -387,13 +348,8 @@
           <div class="section-eyebrow" style="color:var(--c-accent);"><span
               style="width:24px;height:1px;background:var(--c-accent);display:inline-block;vertical-align:middle;margin-right:.5rem;"></span><span
               data-i18n="index.ml.eyebrow">Apprentissage automatique</span></div>
-          <h2 class="section-title section-title-white" id="ml-title" data-i18n="index.ml.title">Un modèle supervisé
-            pour décoder les motifs</h2>
-          <p class="section-subtitle section-subtitle-white" style="margin-bottom:2rem;" data-i18n="index.ml.subtitle">
-            L'approche repose sur un apprentissage supervisé : chaque image est étiquetée avec la fréquence
-            correspondante. Le modèle apprend à associer les caractéristiques visuelles d'un motif à sa classe de
-            fréquence.
-          </p>
+          <h2 class="section-title section-title-white" id="ml-title" data-i18n="index.ml.title">Un modèle supervisé pour décoder les motifs</h2>
+          <p class="section-subtitle section-subtitle-white" style="margin-bottom:2rem;" data-i18n="index.ml.subtitle">L'approche repose sur un apprentissage supervisé : chaque image est étiquetée avec la fréquence correspondante. Le modèle apprend à associer les caractéristiques visuelles d'un motif à sa classe de fréquence.</p>
 
           <div class="flex flex-col gap-3">
             <div class="flex items-start gap-3">
@@ -404,8 +360,7 @@
               <div>
                 <div style="font-weight:600;color:#fff;margin-bottom:.25rem;font-size:.9375rem;"
                   data-i18n="index.ml.s1_title">Collecte &amp; étiquetage</div>
-                <div style="color:rgba(255,255,255,.6);font-size:.875rem;line-height:1.6;" data-i18n="index.ml.s1_desc">
-                  Images capturées pour chaque fréquence connue, stockées avec leur label.</div>
+                <div style="color:rgba(255,255,255,.6);font-size:.875rem;line-height:1.6;" data-i18n="index.ml.s1_desc">Photos de chaque fréquence de résonance, groupées par session de capture et étiquetées avec leur fréquence.</div>
               </div>
             </div>
             <div class="flex items-start gap-3">
@@ -416,8 +371,7 @@
               <div>
                 <div style="font-weight:600;color:#fff;margin-bottom:.25rem;font-size:.9375rem;"
                   data-i18n="index.ml.s2_title">Entraînement du CNN</div>
-                <div style="color:rgba(255,255,255,.6);font-size:.875rem;line-height:1.6;" data-i18n="index.ml.s2_desc">
-                  Le réseau apprend les caractéristiques visuelles distinctives de chaque motif.</div>
+                <div style="color:rgba(255,255,255,.6);font-size:.875rem;line-height:1.6;" data-i18n="index.ml.s2_desc">Le réseau ajuste ses quelque 288 000 paramètres jusqu'à reconnaître les motifs de chaque classe. L'entraînement se fait une seule fois, sur la carte graphique de l'équipe.</div>
               </div>
             </div>
             <div class="flex items-start gap-3">
@@ -428,8 +382,7 @@
               <div>
                 <div style="font-weight:600;color:#fff;margin-bottom:.25rem;font-size:.9375rem;"
                   data-i18n="index.ml.s3_title">Validation &amp; test</div>
-                <div style="color:rgba(255,255,255,.6);font-size:.875rem;line-height:1.6;" data-i18n="index.ml.s3_desc">
-                  Évaluation sur un jeu de données non vu pour mesurer la précision réelle.</div>
+                <div style="color:rgba(255,255,255,.6);font-size:.875rem;line-height:1.6;" data-i18n="index.ml.s3_desc">Évaluation sur des sessions de capture que le réseau n'a jamais vues. Mélanger les photos au hasard ferait passer des quasi-doublons d'une même session dans le test et gonflerait l'exactitude.</div>
               </div>
             </div>
             <div class="flex items-start gap-3">
@@ -439,9 +392,8 @@
               </div>
               <div>
                 <div style="font-weight:600;color:#fff;margin-bottom:.25rem;font-size:.9375rem;"
-                  data-i18n="index.ml.s4_title">Déploiement dans l'interface</div>
-                <div style="color:rgba(255,255,255,.6);font-size:.875rem;line-height:1.6;" data-i18n="index.ml.s4_desc">
-                  Le modèle exporté (TensorFlow.js / ONNX) est intégré directement dans le navigateur.</div>
+                  data-i18n="index.ml.s4_title">Utilisation dans l'application</div>
+                <div style="color:rgba(255,255,255,.6);font-size:.875rem;line-height:1.6;" data-i18n="index.ml.s4_desc">Le modèle entraîné (1,17 Mo) voyage avec l'application et tourne sur le processeur, sans carte graphique ni connexion Internet : la photo ne quitte jamais l'ordinateur.</div>
               </div>
             </div>
           </div>
@@ -461,10 +413,8 @@
                 </svg>
               </div>
               <div>
-                <div style="font-weight:600;color:#fff;font-size:.875rem;" data-i18n="index.ml.node1_title">Image
-                  d'entrée (224×224 px)</div>
-                <div style="color:rgba(255,255,255,.45);font-size:.75rem;" data-i18n="index.ml.node1_sub">JPEG / PNG —
-                  niveaux de gris</div>
+                <div style="font-weight:600;color:#fff;font-size:.875rem;" data-i18n="index.ml.node1_title">Photo de la plaque</div>
+                <div style="color:rgba(255,255,255,.45);font-size:.75rem;" data-i18n="index.ml.node1_sub">HEIC / JPEG / PNG — 4 marqueurs ArUco</div>
               </div>
             </div>
             <!-- Arrow -->
@@ -479,10 +429,8 @@
                 </svg>
               </div>
               <div>
-                <div style="font-weight:600;color:#fff;font-size:.875rem;" data-i18n="index.ml.node2_title">
-                  Prétraitement</div>
-                <div style="color:rgba(255,255,255,.45);font-size:.75rem;" data-i18n="index.ml.node2_sub">
-                  Redimensionnement, normalisation, détection de contours</div>
+                <div style="font-weight:600;color:#fff;font-size:.875rem;" data-i18n="index.ml.node2_title">Prétraitement (OpenCV)</div>
+                <div style="color:rgba(255,255,255,.45);font-size:.75rem;" data-i18n="index.ml.node2_sub">Redressement, gris, CLAHE, flou, Canny → 128 × 128</div>
               </div>
             </div>
             <div style="text-align:center;color:rgba(255,255,255,.2);font-size:1.25rem;">↓</div>
@@ -499,10 +447,8 @@
                 </svg>
               </div>
               <div>
-                <div style="font-weight:600;color:var(--c-accent);font-size:.875rem;" data-i18n="index.ml.node3_title">
-                  Réseau CNN (inférence)</div>
-                <div style="color:rgba(255,255,255,.45);font-size:.75rem;" data-i18n="index.ml.node3_sub">TensorFlow.js
-                  / ONNX — local ou API</div>
+                <div style="font-weight:600;color:var(--c-accent);font-size:.875rem;" data-i18n="index.ml.node3_title">CNN Wittenberg V1 (inférence)</div>
+                <div style="color:rgba(255,255,255,.45);font-size:.75rem;" data-i18n="index.ml.node3_sub">PyTorch sur le processeur — ≈ 12 ms par image</div>
               </div>
             </div>
             <div style="text-align:center;color:rgba(255,255,255,.2);font-size:1.25rem;">↓</div>
@@ -516,10 +462,8 @@
                 </svg>
               </div>
               <div>
-                <div style="font-weight:600;color:#fff;font-size:.875rem;" data-i18n="index.ml.node4_title">Résultat :
-                  fréquence + confiance</div>
-                <div style="color:rgba(255,255,255,.45);font-size:.75rem;" data-i18n="index.ml.node4_sub">Ex. : 660 Hz —
-                  confiance 87 %</div>
+                <div style="font-weight:600;color:#fff;font-size:.875rem;" data-i18n="index.ml.node4_title">Résultat : fréquence + confiance</div>
+                <div style="color:rgba(255,255,255,.45);font-size:.75rem;" data-i18n="index.ml.node4_sub">Trois hypothèses et une carte Grad-CAM</div>
               </div>
             </div>
           </div>
@@ -534,11 +478,9 @@
   <section class="section" aria-labelledby="limites-title">
     <div class="container">
       <div class="text-center" style="max-width:600px;margin:0 auto 3rem;">
-        <div class="section-eyebrow" style="justify-content:center;" data-i18n="index.limits.eyebrow">Honnêteté
-          scientifique</div>
+        <div class="section-eyebrow" style="justify-content:center;" data-i18n="index.limits.eyebrow">Honnêteté scientifique</div>
         <h2 class="section-title" id="limites-title" data-i18n="index.limits.title">Limites &amp; conditions</h2>
-        <p class="section-subtitle mx-auto" data-i18n="index.limits.subtitle">Identifier correctement une fréquence à
-          partir d'un motif exige des conditions expérimentales très strictes.</p>
+        <p class="section-subtitle mx-auto" data-i18n="index.limits.subtitle">Identifier correctement une fréquence à partir d'un motif exige des conditions expérimentales très strictes.</p>
       </div>
 
       <div class="grid grid-cols-2 gap-4 slide-up" style="max-width:900px;margin:0 auto;">
@@ -547,8 +489,7 @@
           <div>
             <strong style="display:block;margin-bottom:.25rem;color:var(--c-dark);"
               data-i18n="index.limits.w1_title">Éclairage variable</strong>
-            <span style="font-size:.9rem;color:var(--c-text-muted);" data-i18n="index.limits.w1_desc">Un éclairage non
-              uniforme modifie l'apparence du motif et peut induire des erreurs de classification.</span>
+            <span style="font-size:.9rem;color:var(--c-text-muted);" data-i18n="index.limits.w1_desc">Un éclairage non uniforme modifie l'apparence du motif. L'égalisation du contraste en compense une partie, pas les ombres portées.</span>
           </div>
         </div>
         <div class="warn-box flex items-start gap-3">
@@ -556,9 +497,7 @@
           <div>
             <strong style="display:block;margin-bottom:.25rem;color:var(--c-dark);"
               data-i18n="index.limits.w2_title">Quantité de matériau</strong>
-            <span style="font-size:.9rem;color:var(--c-text-muted);" data-i18n="index.limits.w2_desc">La densité des
-              grains influence la netteté du motif. Une quantité trop faible ou trop élevée déforme les lignes
-              nodales.</span>
+            <span style="font-size:.9rem;color:var(--c-text-muted);" data-i18n="index.limits.w2_desc">La densité des grains influence la netteté du motif. Une quantité trop faible ou trop élevée déforme les lignes nodales.</span>
           </div>
         </div>
         <div class="warn-box flex items-start gap-3">
@@ -566,9 +505,7 @@
           <div>
             <strong style="display:block;margin-bottom:.25rem;color:var(--c-dark);"
               data-i18n="index.limits.w3_title">Similarité entre motifs</strong>
-            <span style="font-size:.9rem;color:var(--c-text-muted);" data-i18n="index.limits.w3_desc">Certaines
-              fréquences proches produisent des motifs visuellement similaires, rendant la classification ambiguë même
-              pour un humain.</span>
+            <span style="font-size:.9rem;color:var(--c-text-muted);" data-i18n="index.limits.w3_desc">Certaines fréquences proches produisent des motifs visuellement similaires, rendant la classification ambiguë même pour un humain.</span>
           </div>
         </div>
         <div class="warn-box flex items-start gap-3">
@@ -576,8 +513,7 @@
           <div>
             <strong style="display:block;margin-bottom:.25rem;color:var(--c-dark);"
               data-i18n="index.limits.w4_title">Données d'entraînement</strong>
-            <span style="font-size:.9rem;color:var(--c-text-muted);" data-i18n="index.limits.w4_desc">Un modèle entraîné
-              sur peu d'images par classe risque le sur-apprentissage et une faible généralisation.</span>
+            <span style="font-size:.9rem;color:var(--c-text-muted);" data-i18n="index.limits.w4_desc">Avec peu de photos par classe, le réseau risque d'apprendre la session plutôt que la physique ; d'où l'évaluation sur des sessions jamais vues.</span>
           </div>
         </div>
         <div class="warn-box flex items-start gap-3">
@@ -585,8 +521,7 @@
           <div>
             <strong style="display:block;margin-bottom:.25rem;color:var(--c-dark);"
               data-i18n="index.limits.w5_title">Angle de caméra</strong>
-            <span style="font-size:.9rem;color:var(--c-text-muted);" data-i18n="index.limits.w5_desc">Un léger angle
-              modifie la perspective du motif. La caméra doit être strictement perpendiculaire à la plaque.</span>
+            <span style="font-size:.9rem;color:var(--c-text-muted);" data-i18n="index.limits.w5_desc">Les marqueurs corrigent une légère inclinaison, mais un angle trop fort étire les lignes et en cache une partie. La caméra doit rester à peu près perpendiculaire à la plaque.</span>
           </div>
         </div>
         <div class="warn-box flex items-start gap-3">
@@ -594,9 +529,7 @@
           <div>
             <strong style="display:block;margin-bottom:.25rem;color:var(--c-dark);"
               data-i18n="index.limits.w6_title">Stabilité de la fréquence</strong>
-            <span style="font-size:.9rem;color:var(--c-text-muted);" data-i18n="index.limits.w6_desc">La fréquence doit
-              rester stable pendant la durée d'exposition pour que les grains atteignent leur position
-              d'équilibre.</span>
+            <span style="font-size:.9rem;color:var(--c-text-muted);" data-i18n="index.limits.w6_desc">La fréquence doit rester stable pendant la durée d'exposition pour que les grains atteignent leur position d'équilibre.</span>
           </div>
         </div>
       </div>
@@ -606,7 +539,7 @@
   <!-- ═══════════════════════════════════════════════════════════════
      CTA FINAL
 ════════════════════════════════════════════════════════════════ -->
-  <section class="section section-alt" aria-label="Appel à l'action">
+  <section class="section section-alt" aria-label="Commencer une analyse" data-i18n-aria="index.cta_aria">
     <div class="container text-center">
       <div style="max-width:580px;margin:0 auto;" class="slide-up">
         <div
@@ -617,13 +550,8 @@
             <path d="m21 21-4.35-4.35" />
           </svg>
         </div>
-        <h2 class="section-title" style="margin-bottom:1rem;" data-i18n="index.cta.title">Prêt à analyser un
-          motif&nbsp;?</h2>
-        <p class="section-subtitle mx-auto" style="margin-bottom:2rem;" data-i18n="index.cta.desc">
-          Capturez ou importez une image d'un motif de Chladni et obtenez une estimation de fréquence.
-          L'analyseur est relié au service d'inférence ; l'estimation sera produite dès qu'un modèle
-          entraîné y sera déployé.
-        </p>
+        <h2 class="section-title" style="margin-bottom:1rem;" data-i18n="index.cta.title">Prêt à analyser un motif ?</h2>
+        <p class="section-subtitle mx-auto" style="margin-bottom:2rem;" data-i18n="index.cta.desc">Capturez ou importez la photo d'un motif de Chladni pour obtenir une estimation de fréquence. Si le modèle chargé n'a été entraîné que sur des images synthétiques, l'analyseur le signale : ses réponses montrent alors la méthode, pas la mesure d'une plaque réelle.</p>
         <div class="flex gap-3 justify-center flex-wrap">
           <a href="analyseur.html" class="btn btn-primary btn-lg" data-i18n="index.cta.btn_open">Ouvrir l'analyseur</a>
           <a href="experience.html" class="btn btn-outline btn-lg" data-i18n="index.cta.btn_exp">Voir l'expérience</a>
@@ -643,10 +571,7 @@
           <div class="footer-logo">
             <img class="imagotype" src="assets/imagotip4-white.svg" alt="" aria-hidden="true">
           </div>
-          <p class="footer-desc" data-i18n="footer.desc">
-            Outil de recherche pour l'identification visuelle de fréquences sonores par analyse de motifs de Chladni et
-            apprentissage automatique.
-          </p>
+          <p class="footer-desc" data-i18n="footer.desc">Outil de recherche qui identifie la fréquence d'un motif de Chladni par apprentissage automatique, et support pour enseigner les ondes à des personnes sans formation en physique.</p>
           <span class="footer-tdr" data-i18n="footer.tdr">Projet TDR — Lycée, 2025–2026</span>
         </div>
 
@@ -711,6 +636,10 @@
 
       drawHeroChladni('hero-canvas', 3, 4, '#205f75', 0.6);
       drawHeroChladni('hero-canvas-2', 2, 3, '#CFA96A', 0.85);
+
+      // Le nombre de classes vient de classes.generated.js, jamais d'un chiffre écrit ici.
+      const nClasses = (window.WITTENBERG_CLASSES || []).length;
+      if (nClasses) document.getElementById('stat-classes').textContent = nClasses;
     })();
   </script>
 </body>

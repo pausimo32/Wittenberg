@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Wittenberg — Dispositif expérimental pour la production de motifs de Chladni.">
-  <title>Expérience — Wittenberg</title>
+  <title data-i18n="page.title.experience">Expérience — Wittenberg</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="assets/isotype.svg" type="image/svg+xml">
   <style>
@@ -53,9 +53,9 @@
 <body>
 
 <!-- NAV -->
-<nav class="nav" role="navigation" aria-label="Navigation principale">
+<nav class="nav" role="navigation" aria-label="Navigation principale" data-i18n-aria="nav.aria">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="Wittenberg — Accueil">
+    <a href="index.html" class="nav-logo" aria-label="Wittenberg — Accueil" data-i18n-aria="nav.logo_aria">
       <img class="imagotype" src="assets/imagotip4-white.svg" alt="" aria-hidden="true">
     </a>
     <div class="nav-links">
@@ -65,13 +65,13 @@
       <a href="donnees.html"    class="nav-link" data-i18n="nav.data">Données</a>
       <a href="apropos.html"    class="nav-link" data-i18n="nav.about">À propos</a>
     </div>
-    <div class="lang-selector" role="group" aria-label="Sélection de la langue">
+    <div class="lang-selector" role="group" aria-label="Langue" data-i18n-aria="lang.label">
       <button class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
       <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
       <button class="lang-btn" data-lang="ca" aria-pressed="false">CA</button>
     </div>
     <a href="analyseur.html" class="nav-cta" data-i18n="nav.cta">Analyser un motif →</a>
-    <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-mobile-menu">
+    <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Ouvrir le menu" data-i18n-aria="nav.menu_aria" aria-expanded="false" aria-controls="nav-mobile-menu">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -83,7 +83,7 @@
   <a href="donnees.html"    data-i18n="nav.data">Données</a>
   <a href="apropos.html"    data-i18n="nav.about">À propos</a>
   <div class="lang-selector-mobile">
-    <div class="lang-selector" role="group" aria-label="Sélection de la langue">
+    <div class="lang-selector" role="group" aria-label="Langue" data-i18n-aria="lang.label">
       <button class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
       <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
       <button class="lang-btn" data-lang="ca" aria-pressed="false">CA</button>
@@ -98,10 +98,7 @@
   <div class="container page-header-content">
     <div class="page-header-eyebrow" data-i18n="exp.page_eyebrow">Dispositif expérimental</div>
     <h1 class="page-header-title" data-i18n="exp.page_title">L'expérience de Chladni</h1>
-    <p class="page-header-desc" data-i18n="exp.page_desc">
-      Présentation du dispositif physique, des composants, des paramètres de contrôle
-      et des protocoles nécessaires à la reproductibilité de l'expérience.
-    </p>
+    <p class="page-header-desc" data-i18n="exp.page_desc">Présentation du dispositif physique, des composants, des paramètres de contrôle et des protocoles nécessaires à la reproductibilité de l'expérience.</p>
   </div>
 </header>
 
@@ -113,30 +110,24 @@
       <div class="exp-intro-grid">
         <div>
           <h2 id="intro-title" style="font-family:var(--font-serif);font-size:1.625rem;color:var(--c-dark);margin-bottom:1rem;" data-i18n="exp.intro_title">Principe physique</h2>
-          <p style="color:var(--c-text-muted);line-height:1.8;margin-bottom:1rem;" data-i18n-html="exp.intro_p1">
-            Lorsqu'une plaque rigide est mise en vibration par une source sonore à une fréquence précise, elle entre en <strong>résonance</strong> et génère des <strong>modes de vibration</strong> caractéristiques. Ces modes définissent une géométrie de zones immobiles — les <strong>lignes nodales</strong> — et de zones d'amplitude maximale — les <strong>ventres</strong>.
-          </p>
-          <p style="color:var(--c-text-muted);line-height:1.8;margin-bottom:1.5rem;" data-i18n-html="exp.intro_p2">
-            Un granulé fin répandu sur la plaque est expulsé des zones vibrantes et s'accumule le long des lignes nodales, rendant visible la structure modale de la vibration. Ces figures, nommées <strong>motifs de Chladni</strong>, sont uniques pour chaque combinaison (plaque, fréquence).
-          </p>
+          <p style="color:var(--c-text-muted);line-height:1.8;margin-bottom:1rem;" data-i18n-html="exp.intro_p1">Lorsqu'une plaque rigide est mise en vibration par une source sonore à une fréquence déterminée, elle entre en <strong>résonance</strong> et génère des <strong>modes de vibration</strong> caractéristiques. Ces modes définissent une géométrie de zones immobiles — les <strong>lignes nodales</strong> — et de zones d'amplitude maximale — les <strong>ventres</strong>.</p>
+          <p style="color:var(--c-text-muted);line-height:1.8;margin-bottom:1.5rem;" data-i18n-html="exp.intro_p2">Un matériau granulaire fin (sable, sel, semoule) répandu sur la plaque est chassé des zones qui vibrent et s'accumule le long des lignes nodales, rendant visible la structure modale de la vibration. Ces figures, nommées <strong>motifs de Chladni</strong>, sont propres à chaque combinaison (plaque, fréquence).</p>
 
           <div class="physics-formula" data-i18n-aria="exp.formula_aria" aria-label="Formule de la fréquence propre d'une plaque">
             f<sub>mn</sub> = (π/2) · (D/ρ·h)<sup>1/2</sup> · [(m/a)² + (n/b)²]
           </div>
-          <p style="font-size:.8125rem;color:var(--c-text-muted);margin-top:.5rem;" data-i18n-html="exp.formula_sub">
-            Fréquence propre d'une plaque rectangulaire (mode m,n) — <em>D</em> : rigidité en flexion, <em>ρ</em> : densité, <em>h</em> : épaisseur, <em>a,b</em> : dimensions.
-          </p>
+          <p style="font-size:.8125rem;color:var(--c-text-muted);margin-top:.5rem;" data-i18n-html="exp.formula_sub">Fréquence propre d'une plaque rectangulaire à bords simplement appuyés (mode m,n) — <em>D</em> : rigidité en flexion, <em>ρ</em> : densité, <em>h</em> : épaisseur, <em>a,b</em> : dimensions. Une plaque de Chladni a les bords libres : la formule donne l'ordre de grandeur et la tendance (plus de lignes, plus de fréquence), pas les valeurs exactes.</p>
         </div>
 
         <div aria-hidden="true">
           <!-- Schéma de la plaque -->
           <div class="diagram-plate">
-            <canvas id="plate-canvas" width="360" height="360" style="width:100%;height:100%;" aria-label="Représentation simulée du motif de Chladni mode (2,3)"></canvas>
+            <canvas id="plate-canvas" width="360" height="360" style="width:100%;height:100%;" aria-label="Représentation simulée du mode (2,3)" data-i18n-aria="exp.canvas_aria"></canvas>
             <!-- Labels -->
             <div style="position:absolute;top:.75rem;left:.75rem;background:rgba(18,62,77,.85);border-radius:6px;padding:.4rem .7rem;font-size:.7rem;font-weight:700;color:var(--c-accent);" data-i18n="exp.sim_label">Lignes nodales</div>
-            <div style="position:absolute;bottom:.75rem;right:.75rem;background:rgba(18,62,77,.85);border-radius:6px;padding:.4rem .7rem;font-size:.7rem;color:rgba(255,255,255,.6);">Mode (2,3) — 660 Hz</div>
+            <div style="position:absolute;bottom:.75rem;right:.75rem;background:rgba(18,62,77,.85);border-radius:6px;padding:.4rem .7rem;font-size:.7rem;color:rgba(255,255,255,.6);" data-i18n="sim.mode_badge">Mode (2,3) — simulation</div>
           </div>
-          <p style="text-align:center;font-size:.8125rem;color:var(--c-text-muted);margin-top:.75rem;" data-i18n="exp.sim_caption">Motif simulé — les grains réels (sel fin) s'accumulent sur les lignes en or.</p>
+          <p style="text-align:center;font-size:.8125rem;color:var(--c-text-muted);margin-top:.75rem;" data-i18n="exp.sim_caption">Motif simulé — le sable réel s'accumule sur les lignes en or.</p>
         </div>
       </div>
     </section>
@@ -150,7 +141,7 @@
           <div class="setup-icon" aria-hidden="true" style="font-size:1.5rem;">▣</div>
           <div>
             <h3 style="font-size:1rem;font-weight:600;color:var(--c-dark);margin-bottom:.375rem;" data-i18n="exp.c1_title">Plaque vibrante</h3>
-            <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;" data-i18n-html="exp.c1_desc">Plaque métallique carrée de préférence (aluminium ou acier), bords libres. Une géométrie carrée facilite l'analyse théorique des modes. Dimensions typiques : <strong>20 × 20 cm</strong>.</p>
+            <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;" data-i18n-html="exp.c1_desc">Plaque métallique carrée de <strong>200 × 200 mm</strong>, fixée en son centre, bords libres. La géométrie carrée facilite l'analyse théorique des modes. Matériau, épaisseur et taille fixent les fréquences : une autre plaque donne d'autres modes.</p>
           </div>
         </div>
 
@@ -166,15 +157,15 @@
           <div class="setup-icon" aria-hidden="true" style="font-size:1.5rem;">〜</div>
           <div>
             <h3 style="font-size:1rem;font-weight:600;color:var(--c-dark);margin-bottom:.375rem;" data-i18n="exp.c3_title">Générateur de fréquences</h3>
-            <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="exp.c3_desc">Logiciel ou générateur de signal matériel produisant un signal sinusoïdal pur à fréquence stable. Exemples logiciels : Audacity (générateur de tons), applications mobiles spécialisées, Python (scipy.io.wavfile).</p>
+            <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="exp.c3_desc">Générateur de signal sinusoïdal pur à fréquence stable. Un balayage de 100 à 5 000 Hz, par pas de 5 Hz, sert à trouver les fréquences de résonance de la plaque.</p>
           </div>
         </div>
 
         <div class="setup-item">
           <div class="setup-icon" aria-hidden="true" style="font-size:1.5rem;">⬡</div>
           <div>
-            <h3 style="font-size:1rem;font-weight:600;color:var(--c-dark);margin-bottom:.375rem;" data-i18n="exp.c4_title">Granulé fin</h3>
-            <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="exp.c4_desc">Sel fin de cuisine, sable de quartz ou sucre en poudre. Le sel fin offre un bon contraste visuel sur fond sombre. La granulométrie doit être homogène pour une répartition régulière.</p>
+            <h3 style="font-size:1rem;font-weight:600;color:var(--c-dark);margin-bottom:.375rem;" data-i18n="exp.c4_title">Matériau granulaire</h3>
+            <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="exp.c4_desc">Sable fin, sel ou semoule. Savoir quel matériau, et en quelle quantité, dessine les lignes les plus nettes et les plus répétables fait partie des questions du projet.</p>
           </div>
         </div>
 
@@ -182,7 +173,7 @@
           <div class="setup-icon" aria-hidden="true" style="font-size:1.5rem;">📷</div>
           <div>
             <h3 style="font-size:1rem;font-weight:600;color:var(--c-dark);margin-bottom:.375rem;" data-i18n="exp.c5_title">Caméra fixe</h3>
-            <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="exp.c5_desc">Caméra montée perpendiculairement à la plaque, position rigoureusement identique pour chaque prise. Un trépied ou un support rigide est indispensable. Résolution minimale recommandée : 1 MP.</p>
+            <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="exp.c5_desc">iPhone 11 monté sur un support zénithal, à environ 210 mm de la plaque. Mise au point et exposition verrouillées avant la première photo de la session ; HDR et Live Photo désactivés.</p>
           </div>
         </div>
 
@@ -190,7 +181,7 @@
           <div class="setup-icon" aria-hidden="true" style="font-size:1.5rem;">💡</div>
           <div>
             <h3 style="font-size:1rem;font-weight:600;color:var(--c-dark);margin-bottom:.375rem;" data-i18n="exp.c6_title">Éclairage</h3>
-            <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="exp.c6_desc">Lumière diffuse uniforme, idéalement deux sources symétriques de part et d'autre. Éviter la lumière directionnelle qui crée des ombres et fausse la forme des lignes nodales.</p>
+            <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="exp.c6_desc">Lumière diffuse uniforme, idéalement deux sources symétriques de part et d'autre. Éviter la lumière directionnelle, qui crée des ombres et fausse la forme des lignes nodales.</p>
           </div>
         </div>
       </div>
@@ -205,11 +196,11 @@
           <h3 style="font-size:1rem;font-weight:700;color:var(--c-primary);margin-bottom:1rem;text-transform:uppercase;letter-spacing:.06em;font-family:var(--font-sans);" data-i18n="exp.fixed_title">Variables fixes (constantes)</h3>
           <div class="param-row">
             <span class="param-name" data-i18n="exp.p_cam">Position caméra</span>
-            <span class="param-value" data-i18n="exp.p_cam_v">Perpendiculaire, hauteur fixe</span>
+            <span class="param-value" data-i18n="exp.p_cam_v">Zénithale, ≈ 210 mm</span>
           </div>
           <div class="param-row">
-            <span class="param-name" data-i18n="exp.p_salt">Masse de sel</span>
-            <span class="param-value"><code>2,0 g ± 0,1 g</code></span>
+            <span class="param-name" data-i18n="exp.p_salt">Quantité de sable</span>
+            <span class="param-value" data-i18n="exp.p_salt_v">Identique pendant toute la session</span>
           </div>
           <div class="param-row">
             <span class="param-name" data-i18n="exp.p_light">Éclairage</span>
@@ -217,31 +208,30 @@
           </div>
           <div class="param-row">
             <span class="param-name" data-i18n="exp.p_mat">Matériau plaque</span>
-            <span class="param-value" data-i18n="exp.p_mat_v">Aluminium 2 mm, carré 20 cm</span>
+            <span class="param-value" data-i18n="exp.p_mat_v">Carrée, 200 × 200 mm</span>
           </div>
           <div class="param-row">
             <span class="param-name" data-i18n="exp.p_exc">Point d'excitation</span>
             <span class="param-value" data-i18n="exp.p_exc_v">Centre géométrique</span>
           </div>
           <div class="param-row">
-            <span class="param-name" data-i18n="exp.p_dur">Durée d'exposition</span>
-            <span class="param-value"><code>≥ 30 s</code></span>
+            <span class="param-name" data-i18n="exp.p_dur">Temps de stabilisation</span>
+            <span class="param-value" data-i18n="exp.p_dur_v">Jusqu'à ce que le motif ne bouge plus</span>
           </div>
           <div class="param-row">
             <span class="param-name" data-i18n="exp.p_amp">Amplitude du signal</span>
             <span class="param-value" data-i18n="exp.p_amp_v">Constante, ajustée par fréquence</span>
           </div>
+          <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;margin-top:.75rem;" data-i18n="exp.fixed_note">Ces conditions restent fixes pendant une session de capture. D'une session à l'autre, le projet les fait varier exprès — matériau granulaire, quantité, éclairage, position de la caméra, temps de vibration — pour savoir lesquelles donnent les motifs les plus nets et les plus répétables.</p>
         </div>
 
         <div class="card">
           <h3 style="font-size:1rem;font-weight:700;color:var(--c-accent);margin-bottom:1rem;text-transform:uppercase;letter-spacing:.06em;font-family:var(--font-sans);" data-i18n="exp.var_title">Variable indépendante</h3>
           <div class="param-row">
             <span class="param-name" data-i18n="exp.p_freq">Fréquence sonore</span>
-            <span class="param-value"><code>330 — 3 910 Hz</code></span>
+            <span class="param-value" data-i18n="exp.p_freq_v">Modes trouvés entre 100 et 5 000 Hz</span>
           </div>
-          <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;margin-top:.75rem;" data-i18n="exp.var_desc">
-            La fréquence est la seule variable que l'on fait varier intentionnellement. Chaque valeur de fréquence constitue une classe dans la base de données.
-          </p>
+          <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;margin-top:.75rem;" data-i18n="exp.var_desc">Au sein d'une session, la fréquence est la seule variable que l'on fait varier. Seules les fréquences de résonance qui donnent un motif stable, symétrique et qui se reforme quand on remet du sable deviennent des classes, espacées d'au moins 40 Hz.</p>
 
           <div style="margin-top:1.5rem;">
             <h3 style="font-size:1rem;font-weight:700;color:var(--c-dark);margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.06em;font-family:var(--font-sans);" data-i18n="exp.dep_title">Variable dépendante</h3>
@@ -264,7 +254,7 @@
       <ol style="max-width:700px;padding-left:0;list-style:none;">
         <li style="display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.5rem;">
           <span style="width:32px;height:32px;border-radius:50%;background:var(--c-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.875rem;flex-shrink:0;">1</span>
-          <div data-i18n-html="exp.proto1"><strong style="color:var(--c-dark);">Préparation du dispositif.</strong> Monter la plaque sur un support isolé des vibrations parasites. Vérifier la verticalité et la position de la caméra. Allumer l'éclairage.</div>
+          <div data-i18n-html="exp.proto1"><strong style="color:var(--c-dark);">Préparation et calibrage.</strong> Monter la plaque et le support de la caméra, allumer l'éclairage, verrouiller la mise au point et l'exposition. Photographier une fois le cadre avec les quatre marqueurs, avant tout motif.</div>
         </li>
         <li style="display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.5rem;">
           <span style="width:32px;height:32px;border-radius:50%;background:var(--c-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.875rem;flex-shrink:0;">2</span>
@@ -272,27 +262,27 @@
         </li>
         <li style="display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.5rem;">
           <span style="width:32px;height:32px;border-radius:50%;background:var(--c-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.875rem;flex-shrink:0;">3</span>
-          <div data-i18n-html="exp.proto3"><strong style="color:var(--c-dark);">Dépôt du sel.</strong> Peser 2,0 g (± 0,1 g) de sel fin. Le répartir uniformément sur la plaque en le saupoudrant de hauteur constante.</div>
+          <div data-i18n-html="exp.proto3"><strong style="color:var(--c-dark);">Dépôt du sable.</strong> Répartir la même quantité de sable fin sur toute la plaque, en le saupoudrant chaque fois de la même hauteur.</div>
         </li>
         <li style="display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.5rem;">
           <span style="width:32px;height:32px;border-radius:50%;background:var(--c-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.875rem;flex-shrink:0;">4</span>
-          <div data-i18n-html="exp.proto4"><strong style="color:var(--c-dark);">Application de la fréquence.</strong> Activer le générateur de signal à la fréquence cible. Régler l'amplitude pour que le sel se mette en mouvement sans être projeté hors de la plaque.</div>
+          <div data-i18n-html="exp.proto4"><strong style="color:var(--c-dark);">Application de la fréquence.</strong> Activer le générateur de signal à la fréquence cible. Régler l'amplitude pour que le sable se mette en mouvement sans être projeté hors de la plaque.</div>
         </li>
         <li style="display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.5rem;">
           <span style="width:32px;height:32px;border-radius:50%;background:var(--c-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.875rem;flex-shrink:0;">5</span>
-          <div data-i18n-html="exp.proto5"><strong style="color:var(--c-dark);">Stabilisation.</strong> Attendre ≥ 30 secondes que le motif se stabilise complètement. Ne pas toucher le support pendant cette phase.</div>
+          <div data-i18n-html="exp.proto5"><strong style="color:var(--c-dark);">Stabilisation.</strong> Attendre que le motif ne bouge plus. Ne pas toucher le support pendant cette phase.</div>
         </li>
         <li style="display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.5rem;">
           <span style="width:32px;height:32px;border-radius:50%;background:var(--c-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.875rem;flex-shrink:0;">6</span>
-          <div data-i18n-html="exp.proto6"><strong style="color:var(--c-dark);">Capture photographique.</strong> Prendre la photo depuis la caméra fixe. Vérifier que l'image est nette et que le motif est bien centré.</div>
+          <div data-i18n-html="exp.proto6"><strong style="color:var(--c-dark);">Capture photographique.</strong> Prendre la photo depuis le support fixe, avec les quatre marqueurs visibles dans le cadre.</div>
         </li>
         <li style="display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.5rem;">
           <span style="width:32px;height:32px;border-radius:50%;background:var(--c-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.875rem;flex-shrink:0;">7</span>
-          <div data-i18n-html="exp.proto7"><strong style="color:var(--c-dark);">Enregistrement &amp; étiquetage.</strong> Nommer le fichier selon la convention <code style="font-size:.85rem;background:var(--c-bg2);padding:.1rem .3rem;border-radius:4px;">chladni_{Hz}_{idx:04d}.jpg</code> et l'enregistrer dans le dossier de la classe correspondante.</div>
+          <div data-i18n-html="exp.proto7"><strong style="color:var(--c-dark);">Enregistrement.</strong> Les photos sont rangées sans retouche par session et par fréquence (<code style="font-size:.85rem;background:var(--c-bg2);padding:.1rem .3rem;border-radius:4px;">data/raw/&lt;session&gt;/&lt;Hz&gt;/</code>). À l'import, une porte de qualité écarte les photos floues, mal éclairées, sans motif visible ou dont un marqueur manque.</div>
         </li>
         <li style="display:flex;gap:1rem;align-items:flex-start;">
           <span style="width:32px;height:32px;border-radius:50%;background:var(--c-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.875rem;flex-shrink:0;">8</span>
-          <div data-i18n-html="exp.proto8"><strong style="color:var(--c-dark);">Répétition.</strong> Recommencer les étapes 2–7 pour chaque image (≥ 50 par fréquence). Varier légèrement la répartition initiale du sel entre les prises pour diversifier les données.</div>
+          <div data-i18n-html="exp.proto8"><strong style="color:var(--c-dark);">Répétition.</strong> Recommencer les étapes 2–7 pour chaque fréquence. Il faut au moins quatre sessions, et chaque classe doit apparaître dans au moins trois d'entre elles.</div>
         </li>
       </ol>
     </section>
@@ -304,9 +294,9 @@
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
         <div class="highlight-box">
           <strong style="color:var(--c-dark);display:block;margin-bottom:.5rem;font-size:.9375rem;">
-            <span aria-hidden="true">🎯 </span><span data-i18n="exp.t1_title">Centrage de la plaque</span>
+            <span aria-hidden="true">🎯 </span><span data-i18n="exp.t1_title">Marqueurs visibles</span>
           </strong>
-          <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="exp.t1_desc">Le motif doit être centré dans l'image. Un décalage de la plaque entre les sessions biaisera le modèle.</p>
+          <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="exp.t1_desc">Sans les quatre marqueurs, la plaque ne peut pas être redressée : l'image est rognée au centre et le modèle lit une géométrie qu'il n'a jamais vue.</p>
         </div>
         <div class="highlight-box">
           <strong style="color:var(--c-dark);display:block;margin-bottom:.5rem;font-size:.9375rem;">
@@ -324,7 +314,7 @@
           <strong style="color:var(--c-dark);display:block;margin-bottom:.5rem;font-size:.9375rem;">
             <span aria-hidden="true">📐 </span><span data-i18n="exp.t4_title">Perpendicularité stricte</span>
           </strong>
-          <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="exp.t4_desc">Un angle de 2° seulement introduit une déformation de perspective qui perturbe la classification.</p>
+          <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="exp.t4_desc">Le redressement corrige une légère inclinaison, pas une vue rasante : plus l'angle est fort, plus les lignes s'étirent et se perdent.</p>
         </div>
         <div class="highlight-box">
           <strong style="color:var(--c-dark);display:block;margin-bottom:.5rem;font-size:.9375rem;">
@@ -336,7 +326,7 @@
           <strong style="color:var(--c-dark);display:block;margin-bottom:.5rem;font-size:.9375rem;">
             <span aria-hidden="true">🔁 </span><span data-i18n="exp.t6_title">Reproductibilité</span>
           </strong>
-          <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="exp.t6_desc">Toujours recommencer depuis une plaque nettoyée. Ne jamais ajouter de sel par-dessus un motif existant.</p>
+          <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;" data-i18n="exp.t6_desc">Toujours recommencer depuis une plaque nettoyée. Ne jamais ajouter de sable par-dessus un motif existant.</p>
         </div>
       </div>
     </section>
@@ -352,7 +342,7 @@
         <div class="footer-logo">
           <img class="imagotype" src="assets/imagotip4-white.svg" alt="" aria-hidden="true">
         </div>
-        <p class="footer-desc" data-i18n="footer.desc">Outil de recherche pour l'identification visuelle de fréquences sonores par analyse de motifs de Chladni.</p>
+        <p class="footer-desc" data-i18n="footer.desc">Outil de recherche qui identifie la fréquence d'un motif de Chladni par apprentissage automatique, et support pour enseigner les ondes à des personnes sans formation en physique.</p>
         <span class="footer-tdr" data-i18n="footer.tdr">Projet TDR — Lycée, 2025–2026</span>
       </div>
       <div class="footer-links">

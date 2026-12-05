@@ -132,6 +132,28 @@ Never round a prediction to a "nicer" number. Never hide low confidence. A tool 
 answers a confident number teaches participants that machines are always right, which is the
 opposite of what a research project should demonstrate.
 
+### The synthetic-checkpoint banner — `do_not_report`
+
+`js/banner.js` hangs a banner on the `do_not_report` field §3 exposes, on all five pages and not
+on the analyser alone: the data tables and the method pages describe the same model. It is bound
+to the field and never to a constant, so the day a real checkpoint replaces the synthetic one the
+field goes `null` and the banner stops appearing by itself.
+
+**It makes room for itself; it never paints over the interface.** It began as `body`'s first
+child with a z-index above the navigation bar, which meant that at the top of every page it
+covered the five menu links and swallowed their clicks. It is now fixed *below* the nav and
+publishes its measured height into the `--banner-h` custom property, which the stylesheet adds
+wherever something sits under the fixed bar. A warning that has to be fought past to reach the
+menu gets closed for the wrong reason.
+
+**It closes for the session, and no longer.** The button stores the run's own sentence in
+`sessionStorage`, so it stays shut while the tab is open, comes back when the app is opened
+again, and comes back on its own when a different checkpoint carries a different sentence —
+nobody has to clear anything. Storing the text rather than a flag is what makes that true. This
+does not weaken the honesty requirement above, which is that a synthetic number must never read
+as a result; it is not that one sentence must sit across the screen on every page for as long as
+the app is open.
+
 ### The geometry warning — `roi_mode`
 
 `/api/predict` returns `roi_mode` and `markers_found`. When `roi_mode` is not `homography` the
@@ -205,13 +227,27 @@ project, and it is why `preprocess_stages()` exists.
 
 The obvious reading of "show the steps as they happen" is a live stream — server-sent events,
 one stage pushed as it finishes. Do not build that. Measured with
-`preprocess_stages(collect_timings=True)`, the whole seven-step pipeline takes **≈ 1.3 ms on
-CPU** and the network adds **≈ 5–11 ms**. The slowest preprocessing step is the ROI warp at
-≈ 0.55 ms; Canny is ≈ 0.35 ms.
+`preprocess_stages(collect_timings=True)`, the whole seven-step pipeline (steps 2–8) takes
+**≈ 1.3 ms on CPU** and the network adds **≈ 5–11 ms**. The ROI warp is the most expensive step
+at ≈ 0.5 ms; Canny is the second at ≈ 0.2–0.4 ms.
+
+**Where these numbers come from, and what they are not.** They were taken on the synthetic
+captures `tools/synth_capture.py` produces, which is all this working copy has. `data/SYNTHETIC`
+is explicit that no number derived from them may enter the TDR, and that applies here: they are
+sizing evidence for a design decision, not a result. Re-measure on real captures, on the field
+laptop, before any of them is quoted — see F7 in `docs/00-master-plan.md`.
+
+**Do not harden the ranking of the two slowest steps.** The warp's cost is fixed by the geometry;
+Canny's is driven by how much edge there is to trace, and it varies by more than a factor of two
+across the frequency classes (≈ 0.19 ms on a sparse pattern, ≈ 0.42 ms on the densest, where it
+comes within 0.1 ms of the warp). A plate with finer nodal lines than anything measured here can
+reasonably put Canny first. Nothing in this section depends on which of the two wins — quote the
+total, and let `timings_ms` say the rest on the day.
 
 The cost is **flat in the size of the capture** — 800×800, 1400×1400 and 3024×3024 all land at
-≈ 1.3 ms — because step 2 resamples to a fixed 512² ROI and every later step works on that. Only
-the warp reads the full-resolution array.
+≈ 1.2 ms — because step 2 resamples to a fixed 512² ROI and every later step works on that. Only
+the warp reads the full-resolution array. This is the one claim here that is a property of the
+pipeline's shape rather than of the images, so it is the one that will survive re-measurement.
 
 Every stage would arrive inside one animation frame, several times over; the user would see the
 last image appear and nothing else. Streaming would add an endpoint, an ordering concern and a

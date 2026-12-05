@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
     content="Wittenberg — Base de données d'images étiquetées pour l'entraînement du modèle CNN.">
-  <title>Données &amp; Entraînement — Wittenberg</title>
+  <title data-i18n="page.title.data">Données et entraînement — Wittenberg</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="assets/isotype.svg" type="image/svg+xml">
   <style>
@@ -86,15 +86,41 @@
       color: var(--c-text-muted);
       margin-top: .25rem;
     }
+
+    .method-list {
+      font-size: .9rem;
+      color: var(--c-text-muted);
+      line-height: 1.8;
+      list-style: disc;
+      padding-left: 1.125rem;
+    }
+    .method-list li { margin-bottom: .35rem; }
+
+    .method-list code,
+    .pipeline-spec code {
+      font-size: .8rem;
+      background: var(--c-bg2);
+      padding: .1rem .3rem;
+      border-radius: 4px;
+    }
+
+    .pipeline-spec {
+      font-family: var(--font-sans);
+      font-size: .875rem;
+      line-height: 1.8;
+      color: var(--c-text);
+    }
+    .pipeline-spec p + p { margin-top: .6rem; }
+    .pipeline-spec strong { color: var(--c-primary); }
   </style>
 </head>
 
 <body>
 
   <!-- NAV -->
-  <nav class="nav" role="navigation" aria-label="Navigation principale">
+  <nav class="nav" role="navigation" aria-label="Navigation principale" data-i18n-aria="nav.aria">
     <div class="nav-inner">
-      <a href="index.html" class="nav-logo" aria-label="Wittenberg — Accueil">
+      <a href="index.html" class="nav-logo" aria-label="Wittenberg — Accueil" data-i18n-aria="nav.logo_aria">
         <img class="imagotype" src="assets/imagotip4-white.svg" alt="" aria-hidden="true">
       </a>
       <div class="nav-links">
@@ -104,13 +130,13 @@
         <a href="donnees.html" class="nav-link" data-i18n="nav.data">Données</a>
         <a href="apropos.html" class="nav-link" data-i18n="nav.about">À propos</a>
       </div>
-      <div class="lang-selector" role="group" aria-label="Sélection de la langue">
+      <div class="lang-selector" role="group" aria-label="Langue" data-i18n-aria="lang.label">
         <button class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
         <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
         <button class="lang-btn" data-lang="ca" aria-pressed="false">CA</button>
       </div>
       <a href="analyseur.html" class="nav-cta" data-i18n="nav.cta">Analyser un motif →</a>
-      <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false"
+      <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Ouvrir le menu" data-i18n-aria="nav.menu_aria" aria-expanded="false"
         aria-controls="nav-mobile-menu">
         <span></span><span></span><span></span>
       </button>
@@ -123,7 +149,7 @@
     <a href="donnees.html" data-i18n="nav.data">Données</a>
     <a href="apropos.html" data-i18n="nav.about">À propos</a>
     <div class="lang-selector-mobile">
-      <div class="lang-selector" role="group" aria-label="Sélection de la langue">
+      <div class="lang-selector" role="group" aria-label="Langue" data-i18n-aria="lang.label">
         <button class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
         <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
         <button class="lang-btn" data-lang="ca" aria-pressed="false">CA</button>
@@ -138,10 +164,7 @@
     <div class="container page-header-content">
       <div class="page-header-eyebrow" data-i18n="data.page_eyebrow">Base de données &amp; Entraînement</div>
       <h1 class="page-header-title" data-i18n="data.page_title">Données d'entraînement du modèle</h1>
-      <p class="page-header-desc" data-i18n="data.page_desc">
-        Structure, organisation et flux de collecte des images étiquetées utilisées pour l'entraînement du réseau de
-        neurones convolutif.
-      </p>
+      <p class="page-header-desc" data-i18n="data.page_desc">Structure, organisation et flux de collecte des images étiquetées utilisées pour l'entraînement du réseau de neurones convolutif.</p>
     </div>
   </header>
 
@@ -152,35 +175,32 @@
       <div class="warn-box flex items-start gap-3" style="margin-bottom:2.5rem;">
         <span style="font-size:1.25rem;flex-shrink:0;" aria-hidden="true">⚠️</span>
         <div>
-          <strong style="display:block;margin-bottom:.25rem;color:var(--c-dark);" data-i18n="data.warn_title">Base de
-            données en cours de constitution</strong>
-          <span style="font-size:.9rem;color:var(--c-text-muted);" data-i18n="data.warn_desc">Les données présentées
-            ci-dessous sont des valeurs cibles indicatives. La collecte réelle d'images étiquetées n'a pas encore
-            débuté. Les statistiques seront mises à jour au fur et à mesure de l'expérimentation.</span>
+          <strong style="display:block;margin-bottom:.25rem;color:var(--c-dark);" data-i18n="data.warn_title">Base de données en cours de constitution</strong>
+          <span style="font-size:.9rem;color:var(--c-text-muted);" data-i18n="data.warn_desc">Le modèle actuel a été entraîné sur des images synthétiques, qui servent à vérifier toute la chaîne. Les photos réelles de la plaque viendront des sessions de capture ; les chiffres ci-dessous seront mis à jour à mesure qu'elles avancent.</span>
         </div>
       </div>
 
       <!-- STATS -->
       <div class="grid grid-cols-4 gap-4 slide-up" style="margin-bottom:3rem;">
         <div class="stat-card">
-          <div class="stat-card-value" style="color:var(--c-primary);">13</div>
+          <div class="stat-card-value" style="color:var(--c-primary);" id="stat-classes">—</div>
           <div class="stat-card-label" data-i18n="data.stat_classes">Classes</div>
-          <div class="stat-card-sub" data-i18n="data.stat_classes_sub">Fréquences cibles</div>
+          <div class="stat-card-sub" data-i18n="data.stat_classes_sub">Fréquences de résonance retenues</div>
         </div>
         <div class="stat-card">
           <div class="stat-card-value">0</div>
-          <div class="stat-card-label" data-i18n="data.stat_images">Images collectées</div>
-          <div class="stat-card-sub" data-i18n="data.stat_images_sub">Objectif : ≥ 500</div>
+          <div class="stat-card-label" data-i18n="data.stat_images">Photos réelles collectées</div>
+          <div class="stat-card-sub" data-i18n="data.stat_images_sub">Objectif : ≥ 4 sessions de capture</div>
         </div>
         <div class="stat-card">
-          <div class="stat-card-value" style="color:var(--c-accent);">70 / 15 / 15</div>
-          <div class="stat-card-label" data-i18n="data.stat_split">Split entraînement</div>
-          <div class="stat-card-sub" data-i18n="data.stat_split_sub">Train / Validation / Test</div>
+          <div class="stat-card-value" style="color:var(--c-accent);">2 / 1 / 1</div>
+          <div class="stat-card-label" data-i18n="data.stat_split">Partition par session</div>
+          <div class="stat-card-sub" data-i18n="data.stat_split_sub">Sessions : entraînement / validation / test</div>
         </div>
         <div class="stat-card">
-          <div class="stat-card-value">224 px</div>
+          <div class="stat-card-value">128 px</div>
           <div class="stat-card-label" data-i18n="data.stat_res">Résolution</div>
-          <div class="stat-card-sub" data-i18n="data.stat_res_sub">Entrée du CNN</div>
+          <div class="stat-card-sub" data-i18n="data.stat_res_sub">Entrée du CNN (carte de contours)</div>
         </div>
       </div>
 
@@ -201,13 +221,12 @@
             </div>
             <h3 style="font-family:var(--font-serif);font-size:1.0625rem;color:var(--c-dark);margin-bottom:.625rem;"
               data-i18n="data.m1_title">Protocole d'acquisition</h3>
-            <ul style="font-size:.9rem;color:var(--c-text-muted);line-height:2;list-style:disc;padding-left:1.125rem;">
-              <li>Position de caméra fixe, perpendiculaire à la plaque</li>
-              <li>Hauteur de caméra identique pour chaque session</li>
-              <li>Éclairage diffus uniforme (éviter les reflets)</li>
-              <li>Masse de sel identique : <strong>2,0 g ± 0,1 g</strong></li>
-              <li>Durée d'exposition : <strong>≥ 30 secondes</strong> par fréquence</li>
-              <li>Fond de plaque uni et mat (noir ou blanc)</li>
+            <ul class="method-list">
+              <li data-i18n="data.m1_l1">iPhone 11 sur support zénithal, à ≈ 210 mm de la plaque</li>
+              <li data-i18n="data.m1_l2">Mise au point et exposition verrouillées ; HDR et Live Photo désactivés</li>
+              <li data-i18n="data.m1_l3">Quatre marqueurs ArUco aux coins de la plaque, photo de calibrage une fois par session</li>
+              <li data-i18n="data.m1_l4">Une session : montage intact, même éclairage, sable remis de la même façon</li>
+              <li data-i18n="data.m1_l5">Conditions notées pour chaque session : matériau, quantité, éclairage</li>
             </ul>
           </div>
 
@@ -223,18 +242,12 @@
             </div>
             <h3 style="font-family:var(--font-serif);font-size:1.0625rem;color:var(--c-dark);margin-bottom:.625rem;"
               data-i18n="data.m2_title">Étiquetage &amp; nomenclature</h3>
-            <ul style="font-size:.9rem;color:var(--c-text-muted);line-height:2;list-style:disc;padding-left:1.125rem;">
-              <li>Fichier nommé : <code
-                  style="font-size:.8rem;background:var(--c-bg2);padding:.1rem .3rem;border-radius:4px;">chladni_{Hz}_{idx:04d}.jpg</code>
-              </li>
-              <li>Ex. : <code
-                  style="font-size:.8rem;background:var(--c-bg2);padding:.1rem .3rem;border-radius:4px;">chladni_660_0001.jpg</code>
-              </li>
-              <li>Dossier par classe : <code
-                  style="font-size:.8rem;background:var(--c-bg2);padding:.1rem .3rem;border-radius:4px;">dataset/660hz/</code>
-              </li>
-              <li>Métadonnées CSV associées : fréquence, date, conditions</li>
-              <li>Vérification visuelle systématique de chaque image</li>
+            <ul class="method-list">
+              <li data-i18n-html="data.m2_l1">Identifiant de session : <code>AAAAMMJJ-NN</code></li>
+              <li data-i18n-html="data.m2_l2">Photos originales conservées intactes : <code>data/raw/&lt;session&gt;/&lt;Hz&gt;/</code></li>
+              <li data-i18n-html="data.m2_l3">Une ligne par photo dans <code>metadata.csv</code> : session, fréquence, qualité, partition</li>
+              <li data-i18n="data.m2_l4">Porte de qualité : floue, partielle, luminance, densité de contours</li>
+              <li data-i18n="data.m2_l5">Inspection visuelle des motifs de chaque fréquence</li>
             </ul>
           </div>
 
@@ -249,12 +262,13 @@
             </div>
             <h3 style="font-family:var(--font-serif);font-size:1.0625rem;color:var(--c-dark);margin-bottom:.625rem;"
               data-i18n="data.m3_title">Prétraitement avant entraînement</h3>
-            <ul style="font-size:.9rem;color:var(--c-text-muted);line-height:2;list-style:disc;padding-left:1.125rem;">
-              <li>Redimensionnement : 224 × 224 pixels</li>
-              <li>Conversion en niveaux de gris (1 canal)</li>
-              <li>Normalisation des pixels : [0, 1]</li>
-              <li>Augmentation de données : rotations ±15°, flips horizontaux</li>
-              <li>Soustraction de la moyenne de l'ensemble d'entraînement</li>
+            <ul class="method-list">
+              <li data-i18n="data.m3_l1">Le même code prépare l'entraînement et l'analyse : aucun écart possible</li>
+              <li data-i18n="data.m3_l2">Redressement par les marqueurs → carré de 512 × 512 px</li>
+              <li data-i18n="data.m3_l3">Niveaux de gris, CLAHE, flou gaussien, contours de Canny</li>
+              <li data-i18n="data.m3_l4">Réduction à 128 × 128 px, valeurs entre 0 et 1</li>
+              <li data-i18n="data.m3_l5">Augmentation (entraînement seul) : rotation ±4°, décalage et échelle ±3 %, luminosité ±8 %</li>
+              <li data-i18n="data.m3_l6">Pas de symétrie miroir : elle créerait des motifs que la plaque réelle ne produit pas</li>
             </ul>
           </div>
 
@@ -267,12 +281,12 @@
             </div>
             <h3 style="font-family:var(--font-serif);font-size:1.0625rem;color:var(--c-dark);margin-bottom:.625rem;"
               data-i18n="data.m4_title">Métriques d'évaluation</h3>
-            <ul style="font-size:.9rem;color:var(--c-text-muted);line-height:2;list-style:disc;padding-left:1.125rem;">
-              <li>Précision globale (accuracy) sur jeu de test</li>
-              <li>Matrice de confusion par classe de fréquence</li>
-              <li>F1-score par classe (gestion des déséquilibres)</li>
-              <li>Courbe d'apprentissage (loss / accuracy par époque)</li>
-              <li>Analyse des erreurs sur les classes ambiguës</li>
+            <ul class="method-list">
+              <li data-i18n="data.m4_l1">Exactitude globale (accuracy) sur une session de test jamais vue</li>
+              <li data-i18n="data.m4_l2">Matrice de confusion : quelles fréquences sont confondues entre elles</li>
+              <li data-i18n="data.m4_l3">Précision et rappel par classe</li>
+              <li data-i18n="data.m4_l4">Courbe d'apprentissage (perte et exactitude par époque)</li>
+              <li data-i18n="data.m4_l5">Exactitude avec partition aléatoire et avec partition par session : l'écart est un résultat en soi</li>
             </ul>
           </div>
         </div>
@@ -282,22 +296,20 @@
       <section aria-labelledby="split-title" class="slide-up" style="margin-bottom:3rem;">
         <h2 id="split-title"
           style="font-family:var(--font-serif);font-size:1.625rem;color:var(--c-dark);margin-bottom:1.5rem;"
-          data-i18n="data.split_title">Répartition des données</h2>
+          data-i18n="data.split_title">Partition des données</h2>
         <div class="card" style="max-width:700px;">
           <div class="split-bar" style="margin-bottom:1rem;" role="img"
-            aria-label="Répartition : 70% entraînement, 15% validation, 15% test">
-            <div class="split-bar-train" style="width:70%;display:flex;align-items:center;justify-content:center;">
-              <span style="font-size:.8125rem;font-weight:700;color:#fff;" data-i18n="data.split_train">Entraînement 70
-                %</span>
+            aria-label="Partition par session" data-i18n-aria="data.split_aria">
+            <div class="split-bar-train" style="width:50%;display:flex;align-items:center;justify-content:center;">
+              <span style="font-size:.8125rem;font-weight:700;color:#fff;" data-i18n="data.split_train">Entraînement — 2 sessions</span>
             </div>
-            <div class="split-bar-val" style="width:15%;display:flex;align-items:center;justify-content:center;">
-              <span style="font-size:.8125rem;font-weight:700;color:var(--c-dark);" data-i18n="data.split_val">Val. 15
-                %</span>
+            <div class="split-bar-val" style="width:25%;display:flex;align-items:center;justify-content:center;">
+              <span style="font-size:.8125rem;font-weight:700;color:var(--c-dark);" data-i18n="data.split_val">Val. — 1</span>
             </div>
             <div class="split-bar-test"
-              style="width:15%;display:flex;align-items:center;justify-content:center;background:var(--c-bg);border:1px solid var(--c-bg2);">
+              style="width:25%;display:flex;align-items:center;justify-content:center;background:var(--c-bg);border:1px solid var(--c-bg2);">
               <span style="font-size:.8125rem;font-weight:600;color:var(--c-text-muted);"
-                data-i18n="data.split_test">Test 15 %</span>
+                data-i18n="data.split_test">Test — 1</span>
             </div>
           </div>
           <div class="grid grid-cols-3 gap-4">
@@ -309,8 +321,7 @@
                   data-i18n="data.split_train_title">Entraînement</span>
               </div>
               <p style="font-size:.8125rem;color:var(--c-text-muted);line-height:1.6;"
-                data-i18n="data.split_train_desc">Images utilisées pour ajuster les poids du réseau. Cible : ~270 images
-                / classe.</p>
+                data-i18n="data.split_train_desc">Deux sessions de capture : le réseau ajuste ses poids sur leurs photos.</p>
             </div>
             <div>
               <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.375rem;">
@@ -319,8 +330,7 @@
                 <span style="font-size:.875rem;font-weight:600;color:var(--c-dark);"
                   data-i18n="data.split_val_title">Validation</span>
               </div>
-              <p style="font-size:.8125rem;color:var(--c-text-muted);line-height:1.6;" data-i18n="data.split_val_desc">
-                Images utilisées pour surveiller le sur-apprentissage pendant l'entraînement.</p>
+              <p style="font-size:.8125rem;color:var(--c-text-muted);line-height:1.6;" data-i18n="data.split_val_desc">Une session : elle désigne le meilleur moment de l'entraînement et l'arrête après 12 époques sans progrès, avant le sur-apprentissage.</p>
             </div>
             <div>
               <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.375rem;">
@@ -329,8 +339,7 @@
                 <span style="font-size:.875rem;font-weight:600;color:var(--c-dark);"
                   data-i18n="data.split_test_title">Test</span>
               </div>
-              <p style="font-size:.8125rem;color:var(--c-text-muted);line-height:1.6;" data-i18n="data.split_test_desc">
-                Images non vues pendant l'entraînement. Mesurent la précision réelle du modèle.</p>
+              <p style="font-size:.8125rem;color:var(--c-text-muted);line-height:1.6;" data-i18n="data.split_test_desc">Une session jamais vue, qui mesure l'exactitude réelle. Les rôles tournent pour que chaque session serve une fois de test.</p>
             </div>
           </div>
         </div>
@@ -344,14 +353,14 @@
 
         <div
           style="border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--c-bg2);box-shadow:var(--shadow-sm);">
-          <table class="data-table" role="table" aria-label="Classes de fréquences expérimentales">
+          <table class="data-table" role="table" aria-label="Classes de fréquences" data-i18n-aria="data.classes_title">
             <thead>
               <tr role="row">
                 <th role="columnheader" scope="col" data-i18n="data.th_freq">Fréquence</th>
                 <th role="columnheader" scope="col" data-i18n="data.th_mode">Mode</th>
                 <th role="columnheader" scope="col" data-i18n="data.th_nodes">Nœuds</th>
                 <th role="columnheader" scope="col" data-i18n="data.th_complexity">Complexité</th>
-                <th role="columnheader" scope="col" data-i18n="data.th_images">Images (obj.)</th>
+                <th role="columnheader" scope="col" data-i18n="data.th_images">Objectif</th>
                 <th role="columnheader" scope="col" data-i18n="data.th_status">Statut</th>
               </tr>
             </thead>
@@ -367,11 +376,7 @@
           style="font-family:var(--font-serif);font-size:1.625rem;color:var(--c-dark);margin-bottom:1.5rem;"
           data-i18n="data.visual_title">Visualisation des modes (simulation)</h2>
         <p style="color:var(--c-text-muted);font-size:.9375rem;margin-bottom:1.75rem;max-width:640px;line-height:1.7;"
-          data-i18n="data.visual_desc">
-          Ces motifs sont générés mathématiquement à titre d'illustration.
-          Les motifs réels produits sur la plaque expérimentale différeront selon le matériau, la forme de la plaque et
-          les conditions acoustiques.
-        </p>
+          data-i18n="data.visual_desc">Ces motifs sont générés mathématiquement à titre d'illustration. Les motifs réels produits sur la plaque expérimentale différeront selon le matériau, la forme de la plaque et les conditions acoustiques.</p>
         <div class="grid grid-cols-4 gap-4" id="visual-grid"></div>
       </section>
 
@@ -379,24 +384,15 @@
       <section aria-labelledby="pipeline-title" class="slide-up" style="margin-top:3rem;">
         <h2 id="pipeline-title"
           style="font-family:var(--font-serif);font-size:1.625rem;color:var(--c-dark);margin-bottom:1.5rem;"
-          data-i18n="data.pipeline_title">Pipeline d'entraînement (cible)</h2>
-        <div class="info-box">
-          <div style="font-family:var(--font-sans);font-size:.875rem;line-height:2;color:var(--c-text);">
-            <strong style="color:var(--c-primary);">Architecture CNN cible :</strong><br>
-            Conv2D(32, 3×3) → ReLU → MaxPool →
-            Conv2D(64, 3×3) → ReLU → MaxPool →
-            Conv2D(128, 3×3) → ReLU → MaxPool →
-            Flatten → Dense(256) → Dropout(0.4) → Dense(13, softmax)
-            <br><br>
-            <strong style="color:var(--c-primary);">Framework :</strong> TensorFlow / Keras (Python) — puis export
-            TensorFlow.js pour intégration navigateur
-            <br>
-            <strong style="color:var(--c-primary);">Optimiseur :</strong> Adam (lr = 0.001) — réduction sur plateau
-            <br>
-            <strong style="color:var(--c-primary);">Loss :</strong> Categorical Crossentropy
-            <br>
-            <strong style="color:var(--c-primary);">Métriques :</strong> Accuracy, F1-score par classe
-          </div>
+          data-i18n="data.pipeline_title">Architecture et entraînement du réseau</h2>
+        <div class="info-box pipeline-spec">
+          <p data-i18n-html="data.pipe_arch"><strong>Architecture — Wittenberg V1 :</strong> 3 blocs [Conv 3×3 → BatchNorm → ReLU] × 2 → MaxPool, avec 32 → 64 → 128 canaux → moyenne globale (GAP) → Dropout(0,4) → Linear(128 → une sortie par classe).</p>
+          <p data-i18n="data.pipe_why">La moyenne globale garde « combien » chaque détecteur s'est activé, pas « où » : le réseau apprend la densité et la structure des lignes nodales, pas leur position dans la photo. ≈ 288 000 paramètres, 1,17 Mo.</p>
+          <p data-i18n-html="data.pipe_fw"><strong>Framework :</strong> PyTorch. Entraînement sur la carte graphique de l'équipe ; dans l'application, le modèle tourne sur le processeur (≈ 12 ms par image).</p>
+          <p data-i18n-html="data.pipe_opt"><strong>Optimiseur :</strong> AdamW, taux d'apprentissage 10⁻³ qui décroît en cosinus jusqu'à 10⁻⁵ sur 80 époques ; lots de 32 images ; arrêt après 12 époques sans progrès.</p>
+          <p data-i18n-html="data.pipe_loss"><strong>Perte :</strong> entropie croisée avec lissage des étiquettes (0,05).</p>
+          <p data-i18n-html="data.pipe_repro"><strong>Reproductibilité :</strong> graine 42 partout, algorithmes déterministes.</p>
+          <p data-i18n-html="data.pipe_explain"><strong>Explicabilité :</strong> Grad-CAM sur la dernière convolution montre quelles zones de la plaque ont pesé dans la réponse.</p>
         </div>
       </section>
 
@@ -411,8 +407,7 @@
           <div class="footer-logo">
             <img class="imagotype" src="assets/imagotip4-white.svg" alt="" aria-hidden="true">
           </div>
-          <p class="footer-desc" data-i18n="footer.desc">Outil de recherche pour l'identification visuelle de fréquences
-            sonores par analyse de motifs de Chladni.</p>
+          <p class="footer-desc" data-i18n="footer.desc">Outil de recherche qui identifie la fréquence d'un motif de Chladni par apprentissage automatique, et support pour enseigner les ondes à des personnes sans formation en physique.</p>
           <span class="footer-tdr" data-i18n="footer.tdr">Projet TDR — Lycée, 2025–2026</span>
         </div>
         <div class="footer-links">
@@ -478,6 +473,7 @@
       // frequencies.js n'apporte plus que l'éditorial, indexé par fréquence. Une classe
       // sans notice s'affiche sans description plutôt qu'avec une description fausse.
       const CLASSES = window.WITTENBERG_CLASSES || [];
+      if (CLASSES.length) document.getElementById('stat-classes').textContent = CLASSES.length;
 
       CLASSES.forEach(c => {
         const f = Object.assign({}, getFrequencyByHz(c.hz) || {}, {
@@ -492,15 +488,18 @@
         const complexLabel = f.complexity
           ? (window.WI18n ? window.WI18n.t(COMPLEXITY_KEY_MAP[f.complexity] || f.complexity) : f.complexity)
           : '—';
-        const imagesLabel = window.WI18n ? window.WI18n.t('data.images_obj') : '≥ 50 par sous-ensemble';
+        const imagesLabel = window.WI18n ? window.WI18n.t('data.images_obj') : 'Présente dans ≥ 3 sessions';
         const toCollectLabel = window.WI18n ? window.WI18n.t('badge.to_collect') : 'À collecter';
+        // Chaque texte traduisible porte sa clé : le sélecteur de langue le retraduit
+        // sans reconstruire le tableau.
+        const complexKey = COMPLEXITY_KEY_MAP[f.complexity];
         tr.innerHTML = `
       <td role="cell" style="font-weight:600;color:var(--c-dark);">${f.label}</td>
       <td role="cell"><code style="background:var(--c-bg2);padding:.15rem .4rem;border-radius:4px;font-size:.8rem;">${f.mode || '—'}</code></td>
       <td role="cell">${f.nodeCount}</td>
-      <td role="cell"><span style="color:${cColor};font-size:.875rem;font-weight:600;text-transform:capitalize;">${complexLabel}</span></td>
-      <td role="cell" style="color:var(--c-text-muted);">${imagesLabel}</td>
-      <td role="cell"><span class="badge badge-warn" style="font-size:.7rem;">${toCollectLabel}</span></td>
+      <td role="cell"><span style="color:${cColor};font-size:.875rem;font-weight:600;text-transform:capitalize;"${complexKey ? ` data-i18n="${complexKey}"` : ''}>${complexLabel}</span></td>
+      <td role="cell" style="color:var(--c-text-muted);" data-i18n="data.images_obj">${imagesLabel}</td>
+      <td role="cell"><span class="badge badge-warn" style="font-size:.7rem;" data-i18n="badge.to_collect">${toCollectLabel}</span></td>
     `;
         tbody.appendChild(tr);
       });
@@ -522,9 +521,9 @@
         div.style.padding = '1rem';
         const f = { id: 'f' + c.hz, label: c.label, mode: ed.mode };
         div.innerHTML = `
-      ${modeIndices ? `<canvas id="thumb-${f.id}" width="120" height="120" style="width:100%;aspect-ratio:1;border-radius:8px;background:var(--c-dark);margin-bottom:.75rem;" aria-label="Motif de Chladni simulé pour ${f.label}"></canvas>` : ''}
+      ${modeIndices ? `<canvas id="thumb-${f.id}" width="120" height="120" style="width:100%;aspect-ratio:1;border-radius:8px;background:var(--c-dark);margin-bottom:.75rem;" aria-label="${window.WI18n ? window.WI18n.t('data.thumb_aria') : 'Motif de Chladni simulé'}" data-i18n-aria="data.thumb_aria"></canvas>` : ''}
       <div style="font-size:.875rem;font-weight:700;color:var(--c-dark);">${f.label}</div>
-      <div style="font-size:.75rem;color:var(--c-text-muted);margin-top:.25rem;">${f.mode ? (window.WI18n ? window.WI18n.t('data.mode_label') : 'Mode ') + f.mode : '—'}</div>
+      <div style="font-size:.75rem;color:var(--c-text-muted);margin-top:.25rem;">${f.mode ? `<span data-i18n="data.mode_label">${window.WI18n ? window.WI18n.t('data.mode_label') : 'Mode '}</span>${f.mode}` : '—'}</div>
     `;
         grid.appendChild(div);
 

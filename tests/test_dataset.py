@@ -18,7 +18,7 @@ import pytest
 import torch
 
 from dataset import DatasetError, class_weights, load_split, to_model_input
-from preprocess import _scale, load_config
+from preprocess import load_config, scale
 
 
 @pytest.fixture(scope="module")
@@ -39,7 +39,7 @@ def test_the_batched_scale_equals_preprocess_step_8(train_split, config):
     """Byte for byte. This is the assertion that keeps the pipeline unforked."""
     batch = to_model_input(train_split.images[:8], config)
     for i in range(8):
-        reference = _scale(train_split.images[i].numpy(), config["output"])   # (H, W, 1)
+        reference = scale(train_split.images[i].numpy(), config["output"])   # (H, W, 1)
         assert np.array_equal(batch[i, 0].numpy(), reference[..., 0])
 
 

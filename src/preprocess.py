@@ -1,12 +1,15 @@
-"""Training-side preprocessing — the Python half of docs/03-preprocessing-spec.md.
+"""The preprocessing pipeline — the one implementation of docs/03-preprocessing-spec.md.
 
 Implements §2 steps 2 to 8. Step 1 (decode, EXIF orientation, Display P3 → sRGB, HEIC)
 belongs to `src/imageio.py` per §5.1/§5.4 and is *not* done here: this module takes an
 already-decoded 8-bit sRGB RGBA array.
 
-The browser half is `web/lib/preprocess.ts`. Both read `config/preprocess.json`; this
-file contains no transformation constant of its own. Any change here is a change to the
-contract — see §6 of the spec before touching it.
+**There is no second implementation.** ADR 0004 removed the browser half and the parity
+gate that policed it, so this file is the only place §2 exists in code, and training,
+the ingest quality gate and `/api/predict` all call it — `CLAUDE.md` rule 1. Every
+transformation constant comes from `config/preprocess.json`; this file contains none of
+its own. Any change here is a change to the contract — see §6 of the spec before
+touching it.
 
 The transform is a pure function: no file I/O, no globals, no logging, and the input
 array is never mutated. `load_config` is the single I/O boundary and sits outside the
@@ -69,8 +72,9 @@ class CalibrationError(ValueError):
 class Stages(NamedTuple):
     """The array entering the pipeline and the one produced by each of §2 steps 2 to 8.
 
-    Used by the parity gate, by the tests, when debugging a bad prediction, and by
-    TDR annex 7. With a 512 px ROI and a 128x128 output:
+    Used by the ingest quality gate, by the pipeline viewer (`docs/05` §8), by the
+    tests, when debugging a bad prediction, and by TDR annex 7. With a 512 px ROI and a
+    128x128 output:
 
     | field     | step | shape         | dtype   | range     |
     |-----------|------|---------------|---------|-----------|
@@ -180,7 +184,7 @@ def preprocess_stages(
     with clock("resized"):
         resized = _resize(edges, params["resize"])  # step 7
     with clock("tensor"):
-        tensor = _scale(resized, params["output"])  # step 8
+        tensor = scale(resized, params["output"])  # step 8
 
     return Stages(
         image_rgba, roi, gray, clahe, blur, edges, resized, tensor, clock.timings
@@ -344,7 +348,18 @@ def _resize(edges: np.ndarray, params: Mapping[str, Any]) -> np.ndarray:
     )
 
 
-def _scale(resized: np.ndarray, params: Mapping[str, Any]) -> np.ndarray:
+def scale(resized: np.ndarray, params: Mapping[str, Any]) -> np.ndarray:
+    """Step 8 of docs/03 §2: `uint8` -> `float32` in [0, 1], reshaped to `output.shape`.
+
+    **Public because it has a second caller.** `src/dataset.py` applies step 8 per batch,
+    on the `resized` arrays `tasks.py ingest` wrote to disk, and calls this function rather
+    than multiplying by `1/255` a second time — `CLAUDE.md` rule 1 applies to a
+    multiplication as much as to a Canny threshold. Renaming or resignaturing this breaks
+    training and `/api/predict` together; `tests/test_dataset.py` pins the two paths to each
+    other byte for byte.
+
+    `params` is `config["output"]`, never a literal.
+    """
     # Last operation, on the full uint8 array, never fused into the resize (spec §5.6).
     dtype = np.dtype(params["dtype"])
     scaled = resized.astype(dtype) * params["scale"]

@@ -39,6 +39,9 @@ from ingest import (
     MixedProvenanceError,
     ingest_session,
 )
+from preprocess import load_config
+from quality import load_gate
+
 from metadata import (
     METADATA_COLUMNS,
     QUALITY_VALUES,
@@ -139,6 +142,79 @@ def test_ingest_writes_one_row_per_raw_image(data_root):
     assert report.total == 6                     # 2 classes x 3 frames
     assert len(rows) == report.total
     assert len(rows) > report.accepted           # some were rejected and still have a row
+
+
+def test_the_gate_does_not_run_the_pipeline_a_second_time(data_root, monkeypatch):
+    """One frame, one pipeline run — the gate is handed what will be written out.
+
+    `assess` computes its own stages when it is not given any, so before `stages=` was
+    threaded through `assess_frame` every accepted frame was preprocessed twice for the
+    same answer. `/api/predict` has had this pinned since F5; ingest had not.
+    """
+    import ingest as ingest_module
+    import quality as quality_module
+
+    build_session(data_root, "SYNTH-20260101-01", frames=1)
+    session_dir = data_root / "raw" / "SYNTH-20260101-01"
+    calib = json.loads(
+        (data_root / "calib" / "SYNTH-20260101-01.json").read_text(encoding="utf-8")
+    )
+    frame = next(iter(sorted((session_dir / "420").iterdir())))
+
+    calls = {"n": 0}
+    real = ingest_module.preprocess_stages
+
+    def counting(*args: object, **kwargs: object) -> object:
+        calls["n"] += 1
+        return real(*args, **kwargs)
+
+    # Both namespaces, as in `test_api.py`: each bound the name at import time, and
+    # patching only ingest's counts nothing the gate does.
+    monkeypatch.setattr(ingest_module, "preprocess_stages", counting)
+    monkeypatch.setattr(quality_module, "preprocess_stages", counting)
+
+    assessment = ingest_module.assess_frame(
+        frame, calib, "homography", load_config(), load_gate()
+    )
+    assert assessment.result.accepted
+    assert assessment.stages is not None, "the accepted frame's stages must come back"
+    assert calls["n"] == 1
+
+
+def test_a_frame_with_no_roi_is_never_preprocessed(data_root, monkeypatch):
+    """The other half: a `partial` frame has no ROI, so nothing may run on it.
+
+    This is the trap in "just run the pipeline once, up front". The verdict survives it —
+    `assess` applies rule 2 before it looks at any array — so the thing to assert on is
+    `stages`. The homography is the *session's*, so a three-marker frame warps without
+    complaint into 512x512 of the wrong pixels, and `/dades` would draw that as the plate
+    of a frame it is reporting as having no ROI.
+    """
+    import ingest as ingest_module
+    import quality as quality_module
+
+    build_session(data_root, "SYNTH-20260101-01", frames=2, bad_frame_markers={1: 3})
+    calib = json.loads(
+        (data_root / "calib" / "SYNTH-20260101-01.json").read_text(encoding="utf-8")
+    )
+    bad = sorted((data_root / "raw" / "SYNTH-20260101-01" / "420").iterdir())[1]
+
+    calls = {"n": 0}
+    real = ingest_module.preprocess_stages
+
+    def counting(*args: object, **kwargs: object) -> object:
+        calls["n"] += 1
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(ingest_module, "preprocess_stages", counting)
+    monkeypatch.setattr(quality_module, "preprocess_stages", counting)
+
+    assessment = ingest_module.assess_frame(
+        bad, calib, "homography", load_config(), load_gate(), keep_stages=True
+    )
+    assert assessment.result.reason == "partial"
+    assert assessment.stages is None
+    assert calls["n"] == 0
 
 
 def test_rejected_frames_have_a_row(data_root):

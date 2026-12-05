@@ -1,0 +1,42 @@
+# Wittenberg — what the APP alone needs, on any computer, CPU only.
+#
+# `requirements.txt` is the developer environment. This file is the subset a distributed
+# build installs, and it is NOT hand-picked from the import lines at the top of `api.py`:
+# that reading misses `dataset_api` -> `split` -> scikit-learn and `metadata` -> pandas,
+# and a build that ships without them starts, serves the analyser, and then dies the first
+# time somebody opens /dades. The list below is the measured closure —
+#
+#     python -c "import sys; sys.path.insert(0,'src'); before=set(sys.modules); import api;
+#                print(set(sys.modules)-before)"
+#
+# — reduced to the distributions that provide it. Re-measure it after any new import on
+# the serving path; do not edit it from memory.
+#
+# What is deliberately absent, and stays absent: matplotlib (figures belong to `eval`,
+# which runs on the training machine), playwright, pytest and httpx (the test suite), ruff
+# and mypy. torchvision too — nothing in `src/` imports it.
+#
+# EVERY PIN HERE MUST MATCH `requirements.txt` EXACTLY. A portable build that runs
+# different versions from the ones the test suite runs against is not the tested app.
+# `tools/build_portable.py` additionally constrains the transitive closure to the
+# developer environment's resolved versions.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.6.0
+
+# aruco lives in the contrib build ONLY — see requirements.txt.
+opencv-contrib-python==4.12.0.88
+numpy==2.1.3
+pillow==11.1.0
+pillow-heif==0.21.0
+
+# `src/metadata.py` and `src/dataset_api.py` read and write metadata.csv with pandas;
+# `src/split.py` splits by session with sklearn's GroupShuffleSplit. Both are on the
+# serving path because /dades ingests and re-splits from the browser (docs/05 §9).
+pandas==2.2.3
+scikit-learn==1.6.1
+
+# local serving — 127.0.0.1 only, never deployed (ADR 0004)
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20

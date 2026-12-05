@@ -101,6 +101,11 @@
   --shadow-lg:   0 12px 40px rgba(18,62,77,.16);
 
   --transition:  .2s cubic-bezier(.4,0,.2,1);
+
+  /* Hauteur du bandeau « checkpoint synthétique », publiée par `js/banner.js` : 0 quand il
+     n'y en a pas, sa hauteur mesurée quand il est là. Tout ce qui se cale sous la barre de
+     navigation fixe l'ajoute, de sorte que le bandeau pousse la page au lieu de la couvrir. */
+  --banner-h: 0px;
 }
 
 /* --- Reset & Base --- */
@@ -110,6 +115,7 @@ html { scroll-behavior: smooth; font-size: 16px; }
 
 body {
   font-family: var(--font-sans);
+  padding-top: var(--banner-h);
   background: var(--c-bg);
   color: var(--c-text);
   line-height: 1.65;
@@ -365,7 +371,7 @@ h3, h4 {
 .nav-mobile-menu {
   display: none;
   position: fixed;
-  top: 64px;
+  top: calc(64px + var(--banner-h));
   left: 0; right: 0;
   background: var(--c-dark);
   padding: 1rem 1.5rem 1.5rem;
@@ -387,6 +393,59 @@ h3, h4 {
 
 .nav-mobile-menu a:hover { color: #fff; }
 .nav-mobile-menu a.active { color: var(--c-accent); }
+
+/* ============================================================
+   BANDEAU « CHECKPOINT SYNTHÉTIQUE »  (js/banner.js)
+   ============================================================ */
+
+/* Il est fixe et calé SOUS la barre de navigation, jamais par-dessus : un avertissement
+   qui recouvre les cinq liens du menu se fait fermer pour la mauvaise raison. La nav garde
+   z-index 50 et son menu mobile 49 ; le bandeau passe dessous, et c'est `--banner-h` —
+   et non un z-index plus grand — qui lui fait sa place. */
+#synthetic-banner {
+  position: fixed;
+  top: 64px;
+  left: 0; right: 0;
+  z-index: 45;
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: .625rem 1rem;
+  background: #92400e;
+  color: #fff;
+  font-size: .8125rem;
+  line-height: 1.5;
+  border-bottom: 1px solid rgba(0,0,0,.25);
+}
+
+#synthetic-banner .banner-text { flex: 1; text-align: center; min-width: 0; }
+#synthetic-banner .banner-detail { font-weight: 400; opacity: .9; margin-top: .25rem; }
+
+#synthetic-banner .banner-close {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1;
+  transition: var(--transition);
+}
+
+#synthetic-banner .banner-close:hover { background: rgba(255,255,255,.24); }
+#synthetic-banner .banner-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  #synthetic-banner { font-size: .75rem; padding: .5rem .625rem; gap: .5rem; }
+}
 
 /* ============================================================
    BUTTONS
@@ -451,7 +510,7 @@ h3, h4 {
    HERO
    ============================================================ */
 .hero {
-  min-height: 100vh;
+  min-height: calc(100vh - var(--banner-h));
   background: var(--c-dark);
   position: relative;
   display: flex;

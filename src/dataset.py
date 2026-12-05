@@ -7,11 +7,11 @@ permutation removes that entirely.
 
 **What is on disk is step 7, not step 8.** `tasks.py ingest` writes `Stages.resized` — the
 128x128 `uint8` array after the resize. Step 8 (scale to `float32` in [0, 1]) happens here,
-per batch, and it happens through `preprocess._scale`: the same function `src/preprocess.py`
-uses, imported by its private name on purpose. The alternative is a second implementation of
-step 8 in this file, and `CLAUDE.md` rule 1 forbids forking that pipeline — for a
-multiplication as much as for a Canny threshold, because the failure mode is identical and
-silent. `test_dataset.py` pins the batched path against it byte for byte.
+per batch, and it happens through `preprocess.scale`: the same function `src/preprocess.py`
+uses for step 8 of its own pipeline. The alternative is a second implementation of step 8 in
+this file, and `CLAUDE.md` rule 1 forbids forking that pipeline — for a multiplication as
+much as for a Canny threshold, because the failure mode is identical and silent.
+`test_dataset.py` pins the batched path against it byte for byte.
 
 **The NHWC -> NCHW permute lives here.** `docs/03` produces `(128, 128, 1)`; PyTorch wants
 `(N, 1, 128, 128)`. §1 of the model spec puts the permute in the loader precisely so the
@@ -34,9 +34,9 @@ import torch
 from metadata import is_accepted, read_metadata
 from model import classes_from_config
 
-# Step 8 of docs/03 §2, by its private name. See the module docstring: importing it is
-# deliberate, and it is the alternative to writing `* (1/255)` a second time.
-from preprocess import _scale as scale_step
+# Step 8 of docs/03 §2. See the module docstring: importing it is deliberate, and it is
+# the alternative to writing `* (1/255)` a second time.
+from preprocess import scale as scale_step
 
 SPLITS = ("train", "val", "test")
 
@@ -149,7 +149,7 @@ def to_model_input(
 ) -> torch.Tensor:
     """`(N, H, W)` `uint8` -> `(N, 1, H, W)` `float32` in [0, 1], on `device`.
 
-    Step 8 followed by the NHWC -> NCHW permute, in that order. `_scale` reshapes to
+    Step 8 followed by the NHWC -> NCHW permute, in that order. `preprocess.scale` reshapes to
     `config["output"]["shape"]`, which describes **one** image, so the batch is scaled image
     by image and stacked rather than passed in whole. That costs a Python loop over 32
     arrays per step, which is nothing next to the convolutions, and it keeps step 8 in the

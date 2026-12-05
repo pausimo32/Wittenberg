@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Wittenberg Analyseur — Identifiez une fréquence sonore à partir d'un motif de Chladni.">
-  <title>Analyseur — Wittenberg</title>
+  <title data-i18n="page.title.analyser">Analyseur — Wittenberg</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="assets/isotype.svg" type="image/svg+xml">
   <style>
@@ -72,9 +72,9 @@
 <body>
 
 <!-- NAV -->
-<nav class="nav" role="navigation" aria-label="Navigation principale">
+<nav class="nav" role="navigation" aria-label="Navigation principale" data-i18n-aria="nav.aria">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="Wittenberg — Accueil">
+    <a href="index.html" class="nav-logo" aria-label="Wittenberg — Accueil" data-i18n-aria="nav.logo_aria">
       <img class="imagotype" src="assets/imagotip4-white.svg" alt="" aria-hidden="true">
     </a>
     <div class="nav-links">
@@ -84,13 +84,13 @@
       <a href="donnees.html"    class="nav-link" data-i18n="nav.data">Données</a>
       <a href="apropos.html"    class="nav-link" data-i18n="nav.about">À propos</a>
     </div>
-    <div class="lang-selector" role="group" aria-label="Sélection de la langue">
+    <div class="lang-selector" role="group" aria-label="Langue" data-i18n-aria="lang.label">
       <button class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
       <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
       <button class="lang-btn" data-lang="ca" aria-pressed="false">CA</button>
     </div>
     <a href="analyseur.html" class="nav-cta" data-i18n="nav.cta">Analyser un motif →</a>
-    <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-mobile-menu">
+    <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Ouvrir le menu" data-i18n-aria="nav.menu_aria" aria-expanded="false" aria-controls="nav-mobile-menu">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -102,7 +102,7 @@
   <a href="donnees.html"    data-i18n="nav.data">Données</a>
   <a href="apropos.html"    data-i18n="nav.about">À propos</a>
   <div class="lang-selector-mobile">
-    <div class="lang-selector" role="group" aria-label="Sélection de la langue">
+    <div class="lang-selector" role="group" aria-label="Langue" data-i18n-aria="lang.label">
       <button class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
       <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
       <button class="lang-btn" data-lang="ca" aria-pressed="false">CA</button>
@@ -117,16 +117,13 @@
   <div class="container page-header-content">
     <div class="page-header-eyebrow" data-i18n="analyser.page_eyebrow">Outil principal</div>
     <h1 class="page-header-title" data-i18n="analyser.page_title">Analyseur de motifs de Chladni</h1>
-    <p class="page-header-desc" data-i18n="analyser.page_desc">
-      Capturez ou importez une image du motif formé sur la plaque vibrante.
-      Le système analysera la structure visuelle et proposera une fréquence estimée.
-    </p>
+    <p class="page-header-desc" data-i18n="analyser.page_desc">Capturez ou importez une image du motif formé sur la plaque vibrante. Le système analysera la structure visuelle et proposera une fréquence estimée.</p>
 
     <!-- Status bar -->
     <div style="margin-top:1.75rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
       <div class="status-indicator" id="global-status">
         <span class="status-dot status-dot-idle" id="status-dot"></span>
-        <span id="status-text" style="color:rgba(255,255,255,.6);font-size:.875rem;">En attente d'une image</span>
+        <span id="status-text" style="color:rgba(255,255,255,.6);font-size:.875rem;" data-i18n="analyser.status_idle">En attente d'une image</span>
       </div>
       <span class="badge badge-warn" id="model-status-badge" role="status" aria-live="polite">
         <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="2"/><line x1="12" y1="17" x2="12.01" y2="17" stroke="currentColor" stroke-width="2"/></svg>
@@ -146,7 +143,7 @@
         <h2 id="input-title" class="text-xl font-semibold" style="color:var(--c-dark);margin-bottom:1.25rem;" data-i18n="analyser.input_title">Source d'image</h2>
 
         <!-- Source tabs -->
-        <div class="tabs" role="tablist" aria-label="Source de l'image" style="margin-bottom:1.5rem;">
+        <div class="tabs" role="tablist" aria-label="Source de l'image" data-i18n-aria="analyser.source_aria" style="margin-bottom:1.5rem;">
           <button class="tab active" data-source="upload" role="tab" aria-selected="true" id="tab-upload" aria-controls="panel-upload">
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:inline;vertical-align:middle;margin-right:.375rem;" aria-hidden="true"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
             <span data-i18n="analyser.tab_upload">Importer</span>
@@ -159,8 +156,8 @@
 
         <!-- Upload panel -->
         <div id="panel-upload" class="tab-source active" role="tabpanel" aria-labelledby="tab-upload">
-          <div class="upload-zone" id="upload-zone" tabindex="0" role="button" aria-label="Cliquer ou déposer une image pour l'importer">
-            <input type="file" id="file-input" accept="image/*" aria-label="Sélectionner un fichier image">
+          <div class="upload-zone" id="upload-zone" tabindex="0" role="button" aria-label="Cliquer ou déposer une image pour l'importer" data-i18n-aria="analyser.upload_aria">
+            <input type="file" id="file-input" accept="image/*" aria-label="Sélectionner un fichier image" data-i18n-aria="analyser.file_aria">
             <div id="upload-placeholder">
               <div class="upload-icon" aria-hidden="true">
                 <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
@@ -170,15 +167,15 @@
               <p style="font-size:.75rem;color:var(--c-text-muted);margin-top:.75rem;" data-i18n="analyser.upload_types">JPEG, PNG, WebP — max 10 Mo</p>
             </div>
             <div id="upload-preview" style="display:none;">
-              <img id="preview-img" class="preview-img" alt="Aperçu du motif de Chladni importé" src="">
+              <img id="preview-img" class="preview-img" alt="Aperçu du motif de Chladni importé" data-i18n-alt="analyser.preview_alt" src="">
               <div style="margin-top:.875rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;">
                 <div class="status-indicator">
                   <span class="status-dot status-dot-ready"></span>
                   <span style="font-size:.875rem;color:var(--c-text-muted);" id="upload-filename">image.jpg</span>
                 </div>
-                <button id="clear-btn" class="btn btn-sm" style="background:var(--c-bg2);color:var(--c-text-muted);font-size:.8125rem;" aria-label="Supprimer l'image">
+                <button id="clear-btn" class="btn btn-sm" style="background:var(--c-bg2);color:var(--c-text-muted);font-size:.8125rem;" aria-label="Supprimer l'image" data-i18n-aria="analyser.clear_aria">
                   <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-                  Supprimer
+                  <span data-i18n="analyser.clear_btn">Supprimer</span>
                 </button>
               </div>
             </div>
@@ -188,7 +185,7 @@
         <!-- Camera panel -->
         <div id="panel-camera" class="tab-source" role="tabpanel" aria-labelledby="tab-camera">
           <div style="border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--c-bg2);background:#000;position:relative;">
-            <video id="camera-feed" autoplay playsinline muted aria-label="Flux caméra en direct" style="width:100%;max-height:300px;object-fit:cover;display:block;"></video>
+            <video id="camera-feed" autoplay playsinline muted aria-label="Flux de la caméra en direct" data-i18n-aria="analyser.camera_aria" style="width:100%;max-height:300px;object-fit:cover;display:block;"></video>
             <div id="camera-placeholder" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 2rem;color:rgba(255,255,255,.5);">
               <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="margin-bottom:1rem;opacity:.5;" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
               <p style="font-size:.9375rem;font-weight:500;margin-bottom:.5rem;" data-i18n="analyser.cam_idle">Caméra non activée</p>
@@ -216,9 +213,9 @@
             <span data-i18n="analyser.conditions_title">Conditions expérimentales requises</span>
           </strong>
           <ul style="font-size:.875rem;color:var(--c-text-muted);line-height:1.9;list-style:disc;padding-left:1.25rem;">
-            <li data-i18n="analyser.cond1">Caméra perpendiculaire à la plaque, position fixe</li>
+            <li data-i18n="analyser.cond1">Plaque entière dans le cadre, les quatre marqueurs visibles</li>
             <li data-i18n="analyser.cond2">Éclairage uniforme et constant</li>
-            <li data-i18n="analyser.cond3">Quantité de sel identique à chaque mesure</li>
+            <li data-i18n="analyser.cond3">Même quantité de sable à chaque prise</li>
             <li data-i18n="analyser.cond4">Fréquence stable pendant la durée d'exposition</li>
           </ul>
         </div>
@@ -248,14 +245,14 @@
           <div class="status-loading-ring" style="margin:0 auto 1.25rem;" aria-hidden="true"></div>
           <h3 style="font-family:var(--font-serif);font-size:1.125rem;color:var(--c-dark);margin-bottom:.5rem;" id="loading-title" data-i18n="analyser.loading_title">Analyse en cours…</h3>
           <p style="font-size:.875rem;color:var(--c-text-muted);" id="loading-msg" data-i18n="analyser.loading_prep">Préparation de l'image…</p>
-          <div class="progress-bar" style="margin:1.5rem auto 0;max-width:200px;" role="progressbar" aria-label="Progression de l'analyse">
+          <div class="progress-bar" style="margin:1.5rem auto 0;max-width:200px;" role="progressbar" aria-label="Progression de l'analyse" data-i18n-aria="analyser.progress_aria">
             <div class="progress-fill"></div>
           </div>
         </div>
 
         <!-- Result state -->
         <div id="result-section">
-          <div class="result-card" role="region" aria-label="Résultats de l'analyse de fréquence">
+          <div class="result-card" role="region" aria-label="Résultats de l'analyse de fréquence" data-i18n-aria="analyser.results_aria">
             <div class="result-header">
               <div class="flex items-center gap-2">
                 <div class="status-dot status-dot-result" aria-hidden="true"></div>
@@ -351,7 +348,7 @@
           </span>
         </div>
         <div class="pv-head-actions">
-          <div class="lang-selector pv-lang" role="group" aria-label="Sélection de la langue">
+          <div class="lang-selector pv-lang" role="group" aria-label="Langue" data-i18n-aria="lang.label">
             <button type="button" class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
             <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
             <button type="button" class="lang-btn" data-lang="ca" aria-pressed="false">CA</button>
@@ -420,7 +417,7 @@
             <svg class="pv-ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg>
           </button>
           <button type="button" id="pv-next" class="pv-btn" data-i18n="viewer.next_label" data-i18n-aria="viewer.next" aria-label="Étape suivante">Suivant</button>
-          <button type="button" id="pv-done" class="pv-btn pv-btn-done" data-i18n="viewer.result" hidden>Voir le résultat &rarr;</button>
+          <button type="button" id="pv-done" class="pv-btn pv-btn-done" data-i18n="viewer.result" hidden>Voir le résultat →</button>
         </div>
       </footer>
 
@@ -436,7 +433,7 @@
         <div class="card text-center">
           <div style="width:44px;height:44px;border-radius:50%;background:var(--c-dark);color:var(--c-accent);font-family:var(--font-serif);font-size:1.25rem;font-weight:600;display:flex;align-items:center;justify-content:center;margin:0 auto .875rem;">1</div>
           <h3 style="font-size:.9375rem;font-weight:600;color:var(--c-dark);margin-bottom:.375rem;" data-i18n="analyser.guide1_title">Préparer l'expérience</h3>
-          <p style="font-size:.8125rem;color:var(--c-text-muted);line-height:1.6;" data-i18n="analyser.guide1_desc">Versez du sel fin sur la plaque, allumez le générateur de fréquences et attendez la stabilisation du motif.</p>
+          <p style="font-size:.8125rem;color:var(--c-text-muted);line-height:1.6;" data-i18n="analyser.guide1_desc">Répandez du sable fin sur la plaque, allumez le générateur de signal et attendez que le motif se stabilise.</p>
         </div>
         <div class="card text-center">
           <div style="width:44px;height:44px;border-radius:50%;background:var(--c-dark);color:var(--c-accent);font-family:var(--font-serif);font-size:1.25rem;font-weight:600;display:flex;align-items:center;justify-content:center;margin:0 auto .875rem;">2</div>
@@ -446,12 +443,12 @@
         <div class="card text-center">
           <div style="width:44px;height:44px;border-radius:50%;background:var(--c-dark);color:var(--c-accent);font-family:var(--font-serif);font-size:1.25rem;font-weight:600;display:flex;align-items:center;justify-content:center;margin:0 auto .875rem;">3</div>
           <h3 style="font-size:.9375rem;font-weight:600;color:var(--c-dark);margin-bottom:.375rem;" data-i18n="analyser.guide3_title">Lancer l'analyse</h3>
-          <p style="font-size:.8125rem;color:var(--c-text-muted);line-height:1.6;" data-i18n="analyser.guide3_desc">Cliquez sur « Analyser le motif ». Le système prétraite l'image et produit une estimation de fréquence.</p>
+          <p style="font-size:.8125rem;color:var(--c-text-muted);line-height:1.6;" data-i18n="analyser.guide3_desc">Cliquez sur « Analyser le motif ». Le système redresse et prétraite l'image, puis le réseau produit une estimation de fréquence.</p>
         </div>
         <div class="card text-center">
           <div style="width:44px;height:44px;border-radius:50%;background:var(--c-dark);color:var(--c-accent);font-family:var(--font-serif);font-size:1.25rem;font-weight:600;display:flex;align-items:center;justify-content:center;margin:0 auto .875rem;">4</div>
           <h3 style="font-size:.9375rem;font-weight:600;color:var(--c-dark);margin-bottom:.375rem;" data-i18n="analyser.guide4_title">Interpréter le résultat</h3>
-          <p style="font-size:.8125rem;color:var(--c-text-muted);line-height:1.6;" data-i18n="analyser.guide4_desc">Consultez la fréquence estimée, le niveau de confiance et les hypothèses alternatives du modèle.</p>
+          <p style="font-size:.8125rem;color:var(--c-text-muted);line-height:1.6;" data-i18n="analyser.guide4_desc">Consultez la fréquence estimée, le niveau de confiance, les hypothèses alternatives et la carte Grad-CAM.</p>
         </div>
       </div>
     </section>
@@ -466,7 +463,7 @@
         <div class="footer-logo">
           <img class="imagotype" src="assets/imagotip4-white.svg" alt="" aria-hidden="true">
         </div>
-        <p class="footer-desc" data-i18n="footer.desc">Outil de recherche pour l'identification visuelle de fréquences sonores par analyse de motifs de Chladni.</p>
+        <p class="footer-desc" data-i18n="footer.desc">Outil de recherche qui identifie la fréquence d'un motif de Chladni par apprentissage automatique, et support pour enseigner les ondes à des personnes sans formation en physique.</p>
         <span class="footer-tdr" data-i18n="footer.tdr">Projet TDR — Lycée, 2025–2026</span>
       </div>
       <div class="footer-links">
@@ -614,9 +611,9 @@
       previewImg.src = ev.target.result;
       uploadPlaceholder.style.display = 'none';
       uploadPreview.style.display = 'block';
-      uploadFilename.textContent = file.name + ' (' + (file.size / 1024).toFixed(0) + ' Ko)';
+      uploadFilename.textContent = file.name + ' (' + (file.size / 1024).toFixed(0) + ' ' + t('analyser.kb', 'Ko') + ')';
       enableAnalyze();
-      setStatus('ready', window.WI18n ? window.WI18n.t('analyser.status_ready') : 'Image prête pour l\'analyse');
+      setStatus('ready', t('analyser.status_ready', 'Image prête pour l\'analyse'), 'analyser.status_ready');
     };
     reader.readAsDataURL(file);
   }
@@ -629,7 +626,7 @@
     uploadPreview.style.display = 'none';
     disableAnalyze();
     resetResults();
-    setStatus('idle', window.WI18n ? window.WI18n.t('analyser.status_idle') : 'En attente d\'une image');
+    setStatus('idle', t('analyser.status_idle', 'En attente d\'une image'), 'analyser.status_idle');
   }
 
   // ── Camera ────────────────────────────────────────────────────────────
@@ -644,9 +641,9 @@
       stopCameraBtn.disabled = false;
       stopCameraBtn.setAttribute('aria-disabled', 'false');
       startCameraBtn.disabled = true;
-      setStatus('ready', window.WI18n ? window.WI18n.t('analyser.status_cam') : 'Caméra active — cadrez le motif');
+      setStatus('ready', t('analyser.status_cam', 'Caméra active — cadrez le motif'), 'analyser.status_cam');
     } catch(err) {
-      alert((window.WI18n ? window.WI18n.t('analyser.err_cam') : 'Impossible d\'accéder à la caméra. Vérifiez les autorisations du navigateur.') + '\nErreur : ' + err.message);
+      alert((window.WI18n ? window.WI18n.t('analyser.err_cam') : 'Impossible d\'accéder à la caméra. Vérifiez les autorisations du navigateur.') + '\n' + t('analyser.cam_err_detail', 'Erreur : ') + err.message);
     }
   });
 
@@ -657,7 +654,7 @@
     captureCanvas.toBlob(blob => {
       currentFile = new File([blob], 'capture.jpg', { type: 'image/jpeg' });
       enableAnalyze();
-      setStatus('ready', window.WI18n ? window.WI18n.t('analyser.status_cap') : 'Image capturée — prête pour l\'analyse');
+      setStatus('ready', t('analyser.status_cap', 'Image capturée — prête pour l\'analyse'), 'analyser.status_cap');
     }, 'image/jpeg', 0.92);
   });
 
@@ -691,7 +688,7 @@
 
   async function runAnalysis() {
     if (!currentFile) return;
-    setStatus('loading', t('analyser.status_load', 'Analyse du motif en cours…'));
+    setStatus('loading', t('analyser.status_load', 'Analyse du motif en cours…'), 'analyser.status_load');
     showLoading();
 
     const result = await PredictionService.predict(currentFile, (state, msg) => {
@@ -863,7 +860,7 @@
     emptyState.querySelector('h3').textContent = title;
     emptyState.querySelector('p').textContent  = result.error;
 
-    setStatus('idle', t('analyser.status_err', 'Erreur — réessayez'));
+    setStatus('idle', t('analyser.status_err', 'Erreur — réessayez'), 'analyser.status_err');
     if (modelAvailable || !infrastructure) enableAnalyze();
   }
 
@@ -893,7 +890,12 @@
     analyzeBtn.setAttribute('aria-disabled', 'true');
   }
 
-  function setStatus(type, text) {
+  // `key` : un état fixe, que le sélecteur de langue retraduit via data-i18n. Sans clé
+  // (le titre d'un résultat, par exemple), l'attribut est retiré pour qu'un changement
+  // de langue ne remplace pas le texte par « En attente d'une image ».
+  function setStatus(type, text, key) {
+    if (key) statusText.setAttribute('data-i18n', key);
+    else statusText.removeAttribute('data-i18n');
     statusText.textContent = text;
     statusDot.className = 'status-dot';
     const map = { idle: 'status-dot-idle', ready: 'status-dot-ready', loading: 'status-dot-loading', result: 'status-dot-result' };

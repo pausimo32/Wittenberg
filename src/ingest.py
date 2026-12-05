@@ -72,7 +72,7 @@ from metadata import (
     write_metadata,
 )
 from preprocess import load_config, preprocess_stages
-from quality import assess, load_gate
+from quality import assess, load_gate, roi_is_available
 
 SESSION_LOG = "session.json"
 
@@ -393,9 +393,11 @@ class Assessment(NamedTuple):
     """What one frame produced. `stages` and `decoded` are `None` unless asked for.
 
     `keep_stages` and `keep_input` exist for `/dades`'s live gate, which has to draw the
-    rejection it is reporting. Both default to off, so ingest's own path costs exactly what it
-    cost before: a rejected frame is not preprocessed, and a 48 MB RGBA array is never carried
-    back out of a worker process.
+    rejection it is reporting. Both default to off, so on ingest's own path a 48 MB RGBA array
+    is never carried back out of a worker process and the stages of a rejected frame are
+    dropped where they were computed. They *are* computed: the gate measures blur, luminance
+    and edge density on the ROI, so every frame but a `partial` one goes through the pipeline
+    exactly once whatever the verdict.
     """
 
     result: Any | None
@@ -415,8 +417,18 @@ def assess_frame(
 ) -> Assessment:
     """Decode, count markers, gate.
 
-    The stages are computed once and handed back so an accepted image is not
-    preprocessed a second time just to be written out.
+    The pipeline runs **once per frame**, here, and the same arrays are handed to the gate
+    through `assess(stages=...)` and back to the caller to be written out. Letting `assess`
+    compute its own set would preprocess every accepted frame twice for the same answer.
+
+    A `partial` frame has no usable ROI, so there is nothing to compute for it at all, and
+    the order matters: `roi_is_available` is the gate's own rule-2 predicate, asked *before*
+    the pipeline instead of after it. Preprocessing unconditionally would not change the
+    verdict — `assess` applies rule 2 first whatever it is handed — but it would return
+    `stages` for a frame this function is reporting as having no ROI, and `/dades` would
+    then draw a warp of the wrong pixels as that frame's plate. On a session with no
+    calibration at all it raises `CalibrationError` outright, on frames that should have
+    been recorded as `partial`.
     """
     try:
         decoded = decode(image_path)
@@ -424,12 +436,19 @@ def assess_frame(
         return Assessment(None, None, None)
 
     n_markers = len(detect_markers(decoded.pixels)) if roi_mode == ROI_MODE_HOMOGRAPHY else 0
-    result = assess(decoded.pixels, calib, n_markers=n_markers, config=config, gate=gate)
+    stages = (
+        preprocess_stages(decoded.pixels, calib, config)
+        if roi_is_available(calib, n_markers, config, gate)
+        else None
+    )
+    result = assess(
+        decoded.pixels, calib, n_markers=n_markers, config=config, gate=gate, stages=stages
+    )
 
-    # A `partial` frame has no usable ROI, so there are no stages to compute for it at all.
-    wanted = result.accepted or (keep_stages and result.reason != "partial")
-    stages = preprocess_stages(decoded.pixels, calib, config) if wanted else None
-    return Assessment(result, stages, decoded if keep_input else None)
+    # Ingest needs the stages only for a frame it is about to write; `/dades` also wants
+    # those of a rejected one, to draw the rejection it is reporting.
+    keep = result.accepted or keep_stages
+    return Assessment(result, stages if keep else None, decoded if keep_input else None)
 
 
 def gate_frame(image_path: Path, calib, roi_mode: str, config, gate):
