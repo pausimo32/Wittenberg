@@ -599,6 +599,45 @@ def _serve(application, port: int):
     uvicorn.run(application, host=HOST, port=port, workers=1)
 
 
+@target("portable", "build the portable folder: embedded Python + app + launcher")
+def portable(argv):
+    """`python tasks.py portable [--out DIR] [--run NAME] [--force] [--cache DIR]`.
+
+    The field-session artefact: a folder that runs the app on a Windows machine with no
+    Python, no install, no administrator rights and no network. `tools/build_portable.py`
+    says why it is an embedded interpreter and not a frozen `.exe`.
+
+    `--out` defaults to a sibling of the repository and must stay outside it — the folder
+    weighs hundreds of MB and CLAUDE.md rule 4 keeps build artefacts out of the commit.
+    """
+    # tools/ is not on sys.path: it holds scripts that build or inspect the project, not
+    # modules the app imports. The build script itself imports from src/, which line 32
+    # already put there, so `REQUIRED_ARTEFACTS` stays defined in exactly one place.
+    sys.path.insert(0, str(ROOT / "tools"))
+
+    import tempfile
+
+    from build_portable import BuildError, build
+
+    from runs import REQUIRED_ARTEFACTS
+
+    default_out = ROOT.parent / "Wittenberg-portable"
+    default_cache = Path(tempfile.gettempdir()) / "wittenberg-portable-cache"
+
+    try:
+        build(
+            repo=ROOT,
+            out=Path(_option(argv, "--out", default_out)),
+            run_dir=_run_from(argv),
+            pip_python=venv_python(),
+            artefacts=REQUIRED_ARTEFACTS,
+            cache=Path(_option(argv, "--cache", default_cache)),
+            force="--force" in argv,
+        )
+    except BuildError as exc:
+        die(str(exc))
+
+
 @target("annexes", "generate the TDR annexes into annexes/  [F7]")
 def annexes(argv): not_implemented("F7")
 

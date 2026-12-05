@@ -64,6 +64,7 @@ the team picks. Never deployed, never bound to `0.0.0.0`, never calls out to the
 | `python tasks.py eval` | confusion matrix + per-class report → `runs/<ts>/report/` |
 | `python tasks.py check-model` | **gate.** checkpoint's preprocessing hash == current config |
 | `python tasks.py app` | build if stale, start the local server, open the browser |
+| `python tasks.py portable` | **the field artefact.** embedded CPython + app + launcher → a folder that runs on a Windows machine with no Python and no network. ~960 MB, built outside the repo, never committed |
 | `npm run dev` | Vite dev server (inside `web/`, dev only — never for a field session) |
 
 ## Documentation index — read on demand, never all at once
