@@ -80,7 +80,10 @@ Descarrega'l de <https://www.python.org/downloads/release/python-3119/> (a baix 
    entrenat**, la part del programa que ha après a reconèixer els patrons, que no es guarda
    amb el codi.
 3. Descomprimeix `wittenberg-model.zip` **dins de la carpeta del programa** (la que conté el
-   fitxer `tasks.py`). Si et pregunta si vols combinar la carpeta `runs`, digues que **sí**.
+   fitxer `tasks.py`). Fes clic amb el botó dret sobre el fitxer i tria **«Extreu-ho tot…»**.
+   A la finestra que s'obre, prem **«Navega…»**, tria la carpeta del programa i prem
+   **«Extreu»**. Vigila-ho: si no canvies la carpeta, Windows en crea una de nova amb el nom
+   del fitxer i el programa no trobarà el model.
 
 Comprova-ho: dins de la carpeta del programa hi ha d'haver `runs\latest.txt` i una carpeta
 `runs\20260828-124602` amb un fitxer `model.pt` a dins.
