@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Wittenberg — À propos du projet de recherche : fondements, méthode et perspective éducative.">
-  <title>À propos — Wittenberg</title>
+  <title data-i18n="page.title.about">À propos — Wittenberg</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="assets/isotype.svg" type="image/svg+xml">
   <style>
@@ -13,29 +13,6 @@
       border-bottom: 1px solid var(--c-bg2);
     }
     .about-section:last-child { border-bottom: none; }
-
-    .quote-block {
-      border-left: 4px solid var(--c-accent);
-      padding: 1rem 1.5rem;
-      background: rgba(207,169,106,.06);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      font-family: var(--font-serif);
-      font-size: 1.0625rem;
-      color: var(--c-dark);
-      line-height: 1.8;
-      font-style: italic;
-      margin: 1.5rem 0;
-    }
-    .quote-block cite {
-      display: block;
-      margin-top: .75rem;
-      font-size: .8125rem;
-      font-style: normal;
-      font-family: var(--font-sans);
-      font-weight: 600;
-      color: var(--c-text-muted);
-      letter-spacing: .02em;
-    }
 
     .team-card {
       background: #fff;
@@ -82,6 +59,20 @@
     .toc a:hover { color: var(--c-primary); border-left-color: var(--c-primary); }
     .toc-title { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--c-text-muted); margin-bottom: .75rem; }
 
+    .about-p { color: var(--c-text-muted); line-height: 1.8; margin-bottom: 1rem; }
+    .about-list { color: var(--c-text-muted); line-height: 1.8; padding-left: 1.25rem; list-style: disc; margin-bottom: 1.25rem; }
+    .about-list li { margin-bottom: .4rem; }
+    .about-questions { counter-reset: q; list-style: none; padding: 0; margin: 0 0 1.25rem; display: flex; flex-direction: column; gap: .75rem; }
+    .about-questions li { counter-increment: q; position: relative; padding: .9rem 1rem .9rem 3rem; background: #fff; border: 1px solid var(--c-bg2); border-left: 3px solid var(--c-accent); border-radius: var(--radius-md); font-family: var(--font-serif); color: var(--c-dark); line-height: 1.6; }
+    .about-questions li::before { content: counter(q); position: absolute; left: 1rem; top: .9rem; font-family: var(--font-sans); font-weight: 700; color: var(--c-accent); }
+    .about-h3 { font-size: .9375rem; font-weight: 600; color: var(--c-dark); margin-bottom: .5rem; }
+    .about-h3-serif { font-family: var(--font-serif); font-size: 1.0625rem; color: var(--c-dark); margin-bottom: .5rem; }
+    .about-small { font-size: .875rem; color: var(--c-text-muted); line-height: 1.7; }
+    .proto-dot { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .proto-dot-done { background: #22c55e; }
+    .proto-dot-pending { background: #f59e0b; }
+    .proto-text { font-size: .9375rem; color: var(--c-text); }
+
     .about-layout { display: grid; grid-template-columns: 240px 1fr; gap: 3rem; align-items: start; }
     @media(max-width: 900px){ .about-layout { grid-template-columns: 1fr; } .toc { display: none; } }
   </style>
@@ -89,9 +80,9 @@
 <body>
 
 <!-- NAV -->
-<nav class="nav" role="navigation" aria-label="Navigation principale">
+<nav class="nav" role="navigation" aria-label="Navigation principale" data-i18n-aria="nav.aria">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="Wittenberg — Accueil">
+    <a href="index.html" class="nav-logo" aria-label="Wittenberg — Accueil" data-i18n-aria="nav.logo_aria">
       <img class="imagotype" src="assets/imagotip4-white.svg" alt="" aria-hidden="true">
     </a>
     <div class="nav-links">
@@ -101,13 +92,13 @@
       <a href="donnees.html"    class="nav-link" data-i18n="nav.data">Données</a>
       <a href="apropos.html"    class="nav-link" data-i18n="nav.about">À propos</a>
     </div>
-    <div class="lang-selector" role="group" aria-label="Sélection de la langue">
+    <div class="lang-selector" role="group" aria-label="Langue" data-i18n-aria="lang.label">
       <button class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
       <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
       <button class="lang-btn" data-lang="ca" aria-pressed="false">CA</button>
     </div>
     <a href="analyseur.html" class="nav-cta" data-i18n="nav.cta">Analyser un motif →</a>
-    <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-mobile-menu">
+    <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Ouvrir le menu" data-i18n-aria="nav.menu_aria" aria-expanded="false" aria-controls="nav-mobile-menu">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -119,7 +110,7 @@
   <a href="donnees.html"    data-i18n="nav.data">Données</a>
   <a href="apropos.html"    data-i18n="nav.about">À propos</a>
   <div class="lang-selector-mobile">
-    <div class="lang-selector" role="group" aria-label="Sélection de la langue">
+    <div class="lang-selector" role="group" aria-label="Langue" data-i18n-aria="lang.label">
       <button class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
       <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
       <button class="lang-btn" data-lang="ca" aria-pressed="false">CA</button>
@@ -145,12 +136,13 @@
     <div class="about-layout">
 
       <!-- TABLE OF CONTENTS (sticky sidebar) -->
-      <aside aria-label="Table des matières">
-        <nav class="toc" aria-label="Navigation dans la page">
+      <aside aria-label="Table des matières" data-i18n-aria="about.toc_title">
+        <nav class="toc" aria-label="Navigation dans la page" data-i18n-aria="about.toc_nav_aria">
           <div class="toc-title" data-i18n="about.toc_title">Table des matières</div>
           <a href="#objectifs"          data-i18n="about.toc_obj">Objectifs du projet</a>
           <a href="#fondements-physiques" data-i18n="about.toc_phys">Fondements physiques</a>
           <a href="#fondements-info"    data-i18n="about.toc_info">Fondements informatiques</a>
+          <a href="#didactique"         data-i18n="about.toc_didactic">Dimension didactique</a>
           <a href="#ernst-chladni"      data-i18n="about.toc_chladni">Ernst Chladni</a>
           <a href="#limitations"        data-i18n="about.toc_limits">Limites reconnues</a>
           <a href="#applications"       data-i18n="about.toc_apps">Applications éducatives</a>
@@ -164,8 +156,8 @@
             <div><strong data-i18n="about.meta_type">Type :</strong> <span data-i18n="about.meta_type_v">TDR (Travail de Recherche)</span></div>
             <div><strong data-i18n="about.meta_year">Année :</strong> 2025 – 2026</div>
             <div><strong data-i18n="about.meta_level">Niveau :</strong> <span data-i18n="about.meta_level_v">Lycée</span></div>
-            <div><strong data-i18n="about.meta_domains">Domaines :</strong> <span data-i18n="about.meta_dom_v">Physique, Informatique</span></div>
-            <div style="margin-top:.75rem;"><span class="badge badge-warn">Prototype — en cours</span></div>
+            <div><strong data-i18n="about.meta_domains">Domaines :</strong> <span data-i18n="about.meta_dom_v">Physique, informatique, didactique</span></div>
+            <div style="margin-top:.75rem;"><span class="badge badge-warn" data-i18n="badge.prototype">Prototype — en cours</span></div>
           </div>
         </div>
       </aside>
@@ -177,24 +169,26 @@
         <section id="objectifs" class="about-section slide-up" aria-labelledby="obj-title">
           <div class="section-eyebrow" data-i18n="about.obj_eyebrow">1. Objectifs</div>
           <h2 id="obj-title" class="section-title" data-i18n="about.obj_title">Objectifs du projet</h2>
-          <p style="color:var(--c-text-muted);line-height:1.8;margin-bottom:1rem;">
-            Le projet <strong>Wittenberg</strong> est un travail de recherche interdisciplinaire qui associe la physique des ondes et l'informatique. Son objectif principal est de démontrer qu'un système d'apprentissage automatique supervisé est capable d'identifier une fréquence sonore à partir de l'image du motif de Chladni qu'elle produit sur une plaque vibrante.
-          </p>
-          <p style="color:var(--c-text-muted);line-height:1.8;margin-bottom:1rem;">
-            Les objectifs secondaires incluent :
-          </p>
-          <ul style="color:var(--c-text-muted);line-height:2;padding-left:1.25rem;list-style:disc;margin-bottom:1rem;">
-            <li>Concevoir un dispositif expérimental reproductible permettant la collecte d'images étiquetées.</li>
-            <li>Construire une base de données d'images organisée par classe de fréquence.</li>
-            <li>Entraîner et évaluer un réseau de neurones convolutif (CNN) sur cette base de données.</li>
-            <li>Développer une interface web permettant à un utilisateur de soumettre une image et d'obtenir une prédiction.</li>
-            <li>Documenter les limites et conditions de validité de la méthode.</li>
+          <p class="about-p" data-i18n-html="about.obj_p1">Le projet <strong>Wittenberg</strong> est un travail de recherche qui réunit trois dimensions : la physique des ondes, le développement d'un outil informatique et la didactique. Il cherche à répondre à deux questions principales :</p>
+          <ol class="about-questions">
+            <li data-i18n="about.obj_q1">Peut-on concevoir un système expérimental et informatique capable d'identifier la fréquence sonore qui a produit un motif de Chladni, à partir d'une simple photo et d'un réseau de neurones convolutif conçu pour l'occasion ?</li>
+            <li data-i18n="about.obj_q2">Jusqu'à quel point cet outil aide-t-il des personnes sans formation en physique à se représenter des concepts abstraits — ondes stationnaires, nœuds, ventres, résonance, modes de vibration — et lesquels illustre-t-il le mieux ?</li>
+          </ol>
+          <p class="about-p" data-i18n="about.obj_sec_intro">Des questions secondaires orientent chaque partie du travail :</p>
+          <ul class="about-list">
+            <li data-i18n="about.obj_s1">Quelles conditions expérimentales (type de plaque, matériau granulaire, éclairage, position de la caméra, quantité de particules, temps de vibration) donnent les motifs les plus nets et les plus répétables ?</li>
+            <li data-i18n="about.obj_s2">Avec quelle exactitude un modèle d'apprentissage supervisé classe-t-il les photos de motifs selon leur fréquence ?</li>
+            <li data-i18n="about.obj_s3">Quelles sont les principales sources d'erreur et les limites du système, et d'où viennent-elles ?</li>
+            <li data-i18n="about.obj_s4">Selon l'âge et le niveau d'études, quel groupe comprend le mieux les phénomènes ondulatoires après la séance didactique ?</li>
           </ul>
-
-          <div class="quote-block">
-            « L'objectif n'est pas de remplacer la mesure directe de la fréquence, mais d'explorer si les motifs visuels contiennent suffisamment d'information pour une classification automatique fiable. »
-            <cite>— Wittenberg, Note de projet, 2025</cite>
-          </div>
+          <p class="about-p" data-i18n="about.obj_goals_intro">Pour y répondre, le projet se fixe les objectifs suivants :</p>
+          <ul class="about-list">
+            <li data-i18n="about.obj_g1">Monter un dispositif expérimental reproductible et en tirer une base de photos étiquetées, organisée par fréquence et par session de capture.</li>
+            <li data-i18n="about.obj_g2">Concevoir, entraîner et évaluer un réseau de neurones convolutif propre au projet, en mesurant honnêtement ses erreurs.</li>
+            <li data-i18n="about.obj_g3">Développer l'application web Wittenberg, qui montre chaque étape de l'analyse au lieu de donner une réponse opaque.</li>
+            <li data-i18n="about.obj_g4">Concevoir une séance didactique autour de l'outil et mesurer, avec des questionnaires avant et après, ce que les participants ont réellement compris.</li>
+            <li data-i18n="about.obj_g5">Documenter les limites et les conditions de validité de la méthode.</li>
+          </ul>
         </section>
 
         <!-- FONDEMENTS PHYSIQUES -->
@@ -202,24 +196,20 @@
           <div class="section-eyebrow" data-i18n="about.phys_eyebrow">2. Physique</div>
           <h2 id="phys-title" class="section-title" data-i18n="about.phys_title">Fondements physiques</h2>
 
-          <p style="color:var(--c-text-muted);line-height:1.8;margin-bottom:1rem;">
-            La physique sous-jacente relève de la <strong>mécanique des milieux continus</strong> et de la <strong>théorie des ondes</strong>. Une plaque rigide, lorsqu'elle est soumise à une excitation périodique, entre dans des états vibratoires caractéristiques appelés <em>modes propres</em>.
-          </p>
+          <p class="about-p" data-i18n-html="about.phys_p1">La physique sous-jacente relève de la <strong>mécanique des milieux continus</strong> et de la <strong>théorie des ondes</strong>. Une plaque rigide soumise à une excitation périodique entre dans des états vibratoires caractéristiques appelés <em>modes propres</em>.</p>
 
           <div class="grid grid-cols-2 gap-4" style="margin-bottom:1.5rem;">
             <div class="card card-alt">
-              <h3 style="font-size:.9375rem;font-weight:600;color:var(--c-dark);margin-bottom:.625rem;">Ondes et vibrations</h3>
-              <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;">L'équation de vibration d'une plaque mince fait intervenir l'opérateur biharmonique. Les solutions en régime stationnaire sont des combinaisons de fonctions trigonométriques qui définissent les géométries des motifs.</p>
+              <h3 class="about-h3" data-i18n="about.phys_c1_title">Ondes et vibrations</h3>
+              <p class="about-small" data-i18n="about.phys_c1_desc">L'équation de vibration d'une plaque mince fait intervenir l'opérateur biharmonique. Les solutions en régime stationnaire sont des combinaisons de fonctions trigonométriques qui définissent la géométrie des motifs.</p>
             </div>
             <div class="card card-alt">
-              <h3 style="font-size:.9375rem;font-weight:600;color:var(--c-dark);margin-bottom:.625rem;">Acoustique et résonance</h3>
-              <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;">Les fréquences propres dépendent du matériau (module d'Young, densité), de l'épaisseur et des dimensions de la plaque, ainsi que des conditions aux limites (bords libres ou encastrés).</p>
+              <h3 class="about-h3" data-i18n="about.phys_c2_title">Acoustique et résonance</h3>
+              <p class="about-small" data-i18n="about.phys_c2_desc">Les fréquences propres dépendent du matériau (module d'Young, densité), de l'épaisseur et des dimensions de la plaque, ainsi que des conditions aux limites (bords libres ou encastrés).</p>
             </div>
           </div>
 
-          <p style="color:var(--c-text-muted);line-height:1.8;">
-            Les <strong>motifs de Chladni</strong> sont les projections bidimensionnelles de ces modes propres. Chaque mode est identifié par deux entiers (m, n) qui comptent le nombre de lignes nodales dans chaque direction. Un motif (m, n) donné est caractéristique d'une fréquence précise pour un système physique donné, à condition que celui-ci reste inchangé entre les mesures.
-          </p>
+          <p class="about-p" data-i18n-html="about.phys_p2">Les <strong>motifs de Chladni</strong> sont la trace visible de ces modes propres. Chaque mode est repéré par deux nombres entiers (m, n) liés au nombre de lignes nodales dans chaque direction. Un motif donné correspond à une fréquence bien déterminée pour un système physique donné, à condition que celui-ci ne change pas entre les mesures.</p>
         </section>
 
         <!-- FONDEMENTS INFORMATIQUES -->
@@ -227,9 +217,7 @@
           <div class="section-eyebrow" data-i18n="about.info_eyebrow">3. Informatique</div>
           <h2 id="info-title" class="section-title" data-i18n="about.info_title">Fondements informatiques</h2>
 
-          <p style="color:var(--c-text-muted);line-height:1.8;margin-bottom:1.25rem;">
-            La partie informatique du projet repose sur trois domaines complémentaires.
-          </p>
+          <p class="about-p" data-i18n="about.info_p1">La partie informatique suit la photo de bout en bout.</p>
 
           <div style="display:flex;flex-direction:column;gap:1rem;margin-bottom:1.5rem;">
             <div class="setup-item">
@@ -237,8 +225,8 @@
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.5" fill="currentColor"/><path d="M3 15l6-6 4 4 4-4 4 4"/></svg>
               </div>
               <div>
-                <h3 style="font-size:.9375rem;font-weight:600;color:var(--c-dark);margin-bottom:.375rem;">Vision par ordinateur</h3>
-                <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;">Le prétraitement des images (redimensionnement, niveaux de gris, normalisation, augmentation de données) vise à standardiser l'entrée du modèle et à augmenter la robustesse aux variations expérimentales mineures.</p>
+                <h3 class="about-h3" data-i18n="about.info_c1_title">Vision par ordinateur (OpenCV)</h3>
+                <p class="about-small" data-i18n="about.info_c1_desc">La photo est redressée grâce aux quatre marqueurs ArUco, pour que la plaque soit toujours un carré de même taille. Elle passe en niveaux de gris, son contraste est égalisé par zones (CLAHE) pour que les coins sombres se lisent comme le reste, un léger flou efface le grain du capteur, et le filtre de Canny ne garde que les contours : les lignes nodales. Réduite à 128 × 128 px, chaque pixel devient une densité de ligne nodale. Ce code est unique : l'entraînement et l'analyseur appellent exactement la même fonction.</p>
               </div>
             </div>
 
@@ -247,26 +235,61 @@
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><rect x="2" y="7" width="4" height="10" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="18" y="7" width="4" height="10" rx="1"/><path d="M6 10h4M6 14h4M14 10h4M14 14h4"/></svg>
               </div>
               <div>
-                <h3 style="font-size:.9375rem;font-weight:600;color:var(--c-dark);margin-bottom:.375rem;">Apprentissage profond (CNN)</h3>
-                <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;">Un réseau de neurones convolutif extrait automatiquement des caractéristiques hiérarchiques de l'image : bords, textures, formes. Les couches de convolution capturent les structures locales des motifs sans intervention humaine.</p>
+                <h3 class="about-h3" data-i18n="about.info_c2_title">Apprentissage profond (CNN)</h3>
+                <p class="about-small" data-i18n="about.info_c2_desc">Le réseau Wittenberg V1 empile six convolutions en trois blocs ; entre deux blocs, l'image est réduite de moitié et le nombre de filtres double (32, 64, 128). Chaque couche voit donc une zone plus grande : les premières, 3 pixels — un bout de ligne ; celles du milieu, l'écart entre deux lignes voisines, justement ce que la physique relie à la fréquence ; les dernières, un quart du côté de la plaque, où se lit la symétrie du mode. Une moyenne globale ne garde que « combien » chaque détecteur s'est activé, pas « où », et une dernière couche donne une probabilité par fréquence.</p>
               </div>
             </div>
 
             <div class="setup-item">
               <div class="setup-icon" aria-hidden="true">
-                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </div>
               <div>
-                <h3 style="font-size:.9375rem;font-weight:600;color:var(--c-dark);margin-bottom:.375rem;">Interface web (HTML / JS)</h3>
-                <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;">L'interface permet une utilisation dans un navigateur sans installation. Le modèle entraîné sera exporté en TensorFlow.js ou ONNX pour une inférence côté client, ce qui garantit la confidentialité des données et l'indépendance vis-à-vis d'un serveur.</p>
+                <h3 class="about-h3" data-i18n="about.info_c3_title">Explicabilité (Grad-CAM)</h3>
+                <p class="about-small" data-i18n="about.info_c3_desc">Pour ne pas laisser une boîte noire, l'analyseur calcule une carte Grad-CAM : elle colore les zones de la plaque qui ont le plus poussé le réseau vers sa réponse. Si la carte tombe sur les lignes nodales, le réseau regarde la bonne chose ; si elle tombe sur un reflet ou un bord, c'est un signal d'alerte.</p>
+              </div>
+            </div>
+
+            <div class="setup-item">
+              <div class="setup-icon" aria-hidden="true">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </div>
+              <div>
+                <h3 class="about-h3" data-i18n="about.info_c4_title">Application locale (HTML / JS + Python)</h3>
+                <p class="about-small" data-i18n="about.info_c4_desc">L'interface s'ouvre dans le navigateur, mais tout le calcul se fait sur l'ordinateur lui-même, par un petit serveur local : ni connexion Internet ni carte graphique, et la photo ne quitte jamais la machine. Le visualiseur rejoue les treize étapes de chaque analyse, celles-là mêmes qui ont produit la réponse.</p>
               </div>
             </div>
           </div>
         </section>
 
+        <!-- DIDACTIQUE -->
+        <section id="didactique" class="about-section slide-up" aria-labelledby="did-title">
+          <div class="section-eyebrow" data-i18n="about.did_eyebrow">4. Didactique</div>
+          <h2 id="did-title" class="section-title" data-i18n="about.did_title">Un outil pour enseigner les ondes</h2>
+
+          <p class="about-p" data-i18n="about.did_p1">Wittenberg n'est pas seulement un classificateur : c'est aussi un support pour enseigner le concept d'onde et les phénomènes ondulatoires à des personnes qui n'ont pas étudié la physique. Voir le sable fuir les zones qui vibrent et se ranger sur les lignes immobiles rend visible ce qu'une équation laisse abstrait.</p>
+
+          <div class="grid grid-cols-3 gap-4" style="margin-bottom:1.5rem;">
+            <div class="card card-alt">
+              <h3 class="about-h3" data-i18n="about.did_c1_title">Une séance, deux questionnaires</h3>
+              <p class="about-small" data-i18n="about.did_c1_desc">Les participants répondent à un questionnaire avant la séance, puis à un questionnaire équivalent après. Les réponses ne sont pas corrigées entre les deux, et personne ne sait qu'un second questionnaire suivra : la comparaison mesure ce qui a vraiment été compris, pas ce qui a été retenu pour l'occasion.</p>
+            </div>
+            <div class="card card-alt">
+              <h3 class="about-h3" data-i18n="about.did_c2_title">Trois groupes d'âge</h3>
+              <p class="about-small" data-i18n="about.did_c2_desc">Des jeunes de 14 à 16 ans, des adultes de plus de vingt ans et des personnes âgées, tous sans formation approfondie en physique. Comparer leurs progrès montre à quel profil la séance profite le plus.</p>
+            </div>
+            <div class="card card-alt">
+              <h3 class="about-h3" data-i18n="about.did_c3_title">Apprendre en observant</h3>
+              <p class="about-small" data-i18n="about.did_c3_desc">La séance s'appuie sur une approche constructiviste et sur l'apprentissage par investigation : on part de ce que chacun sait déjà, on observe, on se pose des questions, et le concept se construit pas à pas, accompagné.</p>
+            </div>
+          </div>
+
+          <p class="about-p" data-i18n="about.did_p2">Les réponses fermées sont comparées avant et après, groupe par groupe ; les réponses ouvertes sont classées par idées récurrentes (« associe fréquence et vibration », « confond onde et particule »…), pour savoir quels concepts l'outil éclaire le mieux et lesquels restent confus.</p>
+        </section>
+
         <!-- ERNST CHLADNI -->
         <section id="ernst-chladni" class="about-section slide-up" aria-labelledby="chladni-title">
-          <div class="section-eyebrow" data-i18n="about.hist_eyebrow">4. Contexte historique</div>
+          <div class="section-eyebrow" data-i18n="about.hist_eyebrow">5. Contexte historique</div>
           <h2 id="chladni-title" class="section-title" data-i18n="about.hist_title">Ernst Chladni (1756–1827)</h2>
 
           <div style="display:grid;grid-template-columns:1fr 2fr;gap:2rem;align-items:start;">
@@ -278,148 +301,134 @@
                 </svg>
               </div>
               <div style="font-family:var(--font-serif);font-size:1rem;font-weight:600;color:var(--c-dark);">Ernst F. F. Chladni</div>
-              <div style="font-size:.8125rem;color:var(--c-text-muted);">Wittenberg, Saxe — 1756</div>
+              <div style="font-size:.8125rem;color:var(--c-text-muted);" data-i18n="about.hist_place">Wittenberg, Saxe — 1756</div>
             </div>
 
             <div>
-              <p style="color:var(--c-text-muted);line-height:1.8;margin-bottom:1rem;">
-                Physicien et musicien allemand, Ernst Chladni est considéré comme le <strong>fondateur de l'acoustique moderne</strong>. Né à Wittenberg en 1756, il découvre en 1787 que le fait de frotter un archet sur le bord d'une plaque recouverte de sable produit des figures géométriques régulières. Il publie ses observations dans <em>Entdeckungen über die Theorie des Klanges</em> (1787).
-              </p>
-              <p style="color:var(--c-text-muted);line-height:1.8;margin-bottom:1rem;">
-                Napoléon Bonaparte, fasciné par la démonstration de Chladni en 1808, offrit un prix pour la meilleure explication mathématique du phénomène. C'est Sophie Germain qui finit par résoudre le problème après plusieurs tentatives, posant les bases de la théorie des plaques élastiques.
-              </p>
-              <div class="quote-block">
-                « Les figures que forme le sable sur les plaques sonores sont les premières représentations visibles du son. »
-                <cite>— Ernst Chladni, <em>Entdeckungen über die Theorie des Klanges</em>, 1787</cite>
-              </div>
+              <p class="about-p" data-i18n-html="about.hist_p1">Physicien et musicien allemand, Ernst Chladni est considéré comme le <strong>fondateur de l'acoustique moderne</strong>. Né à Wittenberg en 1756, il découvre que le fait de frotter un archet sur le bord d'une plaque recouverte de sable produit des figures géométriques régulières. Il publie ses observations dans <em>Entdeckungen über die Theorie des Klanges</em> (1787).</p>
+              <p class="about-p" data-i18n="about.hist_p2">Napoléon Bonaparte, fasciné par une démonstration de Chladni en 1808, offrit un prix pour la meilleure explication mathématique du phénomène. C'est Sophie Germain qui finit par résoudre le problème après plusieurs tentatives, posant les bases de la théorie des plaques élastiques.</p>
             </div>
           </div>
         </section>
 
         <!-- LIMITATIONS -->
         <section id="limitations" class="about-section slide-up" aria-labelledby="limits-title">
-          <div class="section-eyebrow" data-i18n="about.lim_eyebrow">5. Limites</div>
+          <div class="section-eyebrow" data-i18n="about.lim_eyebrow">6. Limites</div>
           <h2 id="limits-title" class="section-title" data-i18n="about.lim_title">Limites reconnues du projet</h2>
 
-          <p style="color:var(--c-text-muted);line-height:1.8;margin-bottom:1.5rem;">
-            Ce projet est présenté honnêtement comme un prototype de recherche scolaire. Les limites suivantes sont reconnues et documentées.
-          </p>
+          <p class="about-p" style="margin-bottom:1.5rem;" data-i18n="about.lim_intro">Ce projet est présenté honnêtement comme un prototype de recherche scolaire. Les limites suivantes sont reconnues et documentées.</p>
 
           <div style="display:flex;flex-direction:column;gap:.75rem;">
             <div class="card card-accent" style="border-left-color:var(--c-primary);">
-              <h3 style="font-size:.9375rem;font-weight:600;color:var(--c-dark);margin-bottom:.375rem;" data-i18n="about.l1_title">Taille limitée de la base de données</h3>
-              <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;">Un entraînement sur peu d'images par classe peut conduire à un sur-apprentissage. Le modèle peut ne pas généraliser à des images prises dans des conditions légèrement différentes.</p>
+              <h3 class="about-h3" data-i18n="about.l1_title">Taille limitée de la base de données</h3>
+              <p class="about-small" data-i18n="about.l1_desc">Avec peu de photos par classe, le modèle risque le sur-apprentissage et peut mal généraliser à des photos prises dans des conditions un peu différentes. Des quasi-doublons d'une même session gonfleraient aussi l'exactitude : c'est pourquoi le test se fait toujours sur une session jamais vue.</p>
             </div>
             <div class="card card-accent" style="border-left-color:var(--c-primary);">
-              <h3 style="font-size:.9375rem;font-weight:600;color:var(--c-dark);margin-bottom:.375rem;" data-i18n="about.l2_title">Dépendance au dispositif</h3>
-              <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;">Un modèle entraîné sur un dispositif précis (plaque A, caméra B, éclairage C) peut être peu fiable sur un autre dispositif même nominalement identique.</p>
+              <h3 class="about-h3" data-i18n="about.l2_title">Dépendance au dispositif</h3>
+              <p class="about-small" data-i18n="about.l2_desc">Un modèle entraîné sur un dispositif précis (plaque A, caméra B, éclairage C) peut être peu fiable sur un autre dispositif, même nominalement identique.</p>
             </div>
             <div class="card card-accent" style="border-left-color:var(--c-primary);">
-              <h3 style="font-size:.9375rem;font-weight:600;color:var(--c-dark);margin-bottom:.375rem;" data-i18n="about.l3_title">Ambiguïté entre modes proches</h3>
-              <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;">Certaines fréquences adjacentes produisent des motifs visuellement très similaires. La précision de classification sera naturellement plus faible dans ces zones du spectre.</p>
+              <h3 class="about-h3" data-i18n="about.l3_title">Ambiguïté entre modes proches</h3>
+              <p class="about-small" data-i18n="about.l3_desc">Certaines fréquences voisines donnent des motifs très semblables. La matrice de confusion montrera lesquelles le réseau confond, et si la confusion vient de la physique ou de l'algorithme.</p>
             </div>
             <div class="card card-accent" style="border-left-color:var(--c-primary);">
-              <h3 style="font-size:.9375rem;font-weight:600;color:var(--c-dark);margin-bottom:.375rem;" data-i18n="about.l4_title">Absence d'interprétabilité</h3>
-              <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;">Un CNN classique ne fournit pas d'explication de sa décision. Il sera difficile de savoir quelles zones du motif influencent la prédiction. Des méthodes comme Grad-CAM pourraient être explorées dans une version future.</p>
+              <h3 class="about-h3" data-i18n="about.l4_title">Interprétabilité partielle</h3>
+              <p class="about-small" data-i18n="about.l4_desc">Grad-CAM montre où le réseau a regardé, pas pourquoi il a répondu ce qu'il a répondu. C'est un indice précieux, pas une explication complète.</p>
             </div>
             <div class="card card-accent" style="border-left-color:var(--c-primary);">
-              <h3 style="font-size:.9375rem;font-weight:600;color:var(--c-dark);margin-bottom:.375rem;" data-i18n="about.l5_title">Modèle non encore entraîné</h3>
-              <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;">À ce stade du projet, le modèle réel n'existe pas encore. L'analyseur est relié au service d'inférence, mais celui-ci se déclare indisponible tant qu'aucun modèle entraîné n'y est déployé : aucune estimation n'est produite, et aucune valeur simulée n'est présentée comme un résultat.</p>
+              <h3 class="about-h3" data-i18n="about.l5_title">Modèle encore provisoire</h3>
+              <p class="about-small" data-i18n="about.l5_desc">Tant que les sessions de capture réelles ne sont pas terminées, le modèle n'est entraîné que sur des images synthétiques, qui servent à valider la chaîne. L'analyseur l'annonce clairement, et aucun de ses chiffres ne décrit une plaque réelle.</p>
+            </div>
+            <div class="card card-accent" style="border-left-color:var(--c-primary);">
+              <h3 class="about-h3" data-i18n="about.l6_title">Portée de l'étude didactique</h3>
+              <p class="about-small" data-i18n="about.l6_desc">Les conclusions pédagogiques ne vaudront que pour les groupes étudiés, la séance proposée et les conditions de l'expérience : aucune généralisation au-delà de ce que les données permettent.</p>
             </div>
           </div>
         </section>
 
         <!-- APPLICATIONS -->
         <section id="applications" class="about-section slide-up" aria-labelledby="apps-title">
-          <div class="section-eyebrow" data-i18n="about.apps_eyebrow">6. Perspective</div>
+          <div class="section-eyebrow" data-i18n="about.apps_eyebrow">7. Perspective</div>
           <h2 id="apps-title" class="section-title" data-i18n="about.apps_title">Applications éducatives potentielles</h2>
 
-          <p style="color:var(--c-text-muted);line-height:1.8;margin-bottom:1.5rem;">
-            Si le projet aboutit à un modèle fiable, plusieurs applications éducatives peuvent être envisagées.
-          </p>
+          <p class="about-p" style="margin-bottom:1.5rem;" data-i18n="about.apps_intro">Si le projet aboutit à un modèle fiable, plusieurs applications éducatives peuvent être envisagées.</p>
 
           <div class="grid grid-cols-2 gap-4">
             <div class="card">
               <div class="concept-icon">
                 <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
               </div>
-              <h3 style="font-family:var(--font-serif);font-size:1.0625rem;color:var(--c-dark);margin-bottom:.5rem;" data-i18n="about.a1_title">Outil pédagogique</h3>
-              <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;">Permettre aux élèves d'associer visuellement une fréquence à un motif, rendant concrète une notion abstraite de physique des ondes.</p>
+              <h3 class="about-h3-serif" data-i18n="about.a1_title">Outil pédagogique</h3>
+              <p class="about-small" data-i18n="about.a1_desc">Permettre à des élèves — ou à n'importe qui — d'associer visuellement une fréquence à un motif, et rendre concrète une notion abstraite de la physique des ondes.</p>
             </div>
 
             <div class="card">
               <div class="concept-icon">
                 <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
               </div>
-              <h3 style="font-family:var(--font-serif);font-size:1.0625rem;color:var(--c-dark);margin-bottom:.5rem;" data-i18n="about.a2_title">Vérification qualitative</h3>
-              <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;">Vérifier qu'un générateur de signal produit bien la fréquence attendue en comparant le motif observé à celui prédit pour la fréquence affichée.</p>
+              <h3 class="about-h3-serif" data-i18n="about.a2_title">Vérification qualitative</h3>
+              <p class="about-small" data-i18n="about.a2_desc">Vérifier qu'un générateur de signal produit bien la fréquence attendue, en comparant le motif observé à celui prédit pour la fréquence affichée.</p>
             </div>
 
             <div class="card">
               <div class="concept-icon">
                 <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
               </div>
-              <h3 style="font-family:var(--font-serif);font-size:1.0625rem;color:var(--c-dark);margin-bottom:.5rem;" data-i18n="about.a3_title">Introduction à l'IA</h3>
-              <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;">Illustrer concrètement le cycle collecte → étiquetage → entraînement → déploiement d'un modèle supervisé dans un contexte physique tangible.</p>
+              <h3 class="about-h3-serif" data-i18n="about.a3_title">Introduction à l'IA</h3>
+              <p class="about-small" data-i18n="about.a3_desc">Illustrer concrètement le cycle collecte → étiquetage → entraînement → évaluation d'un modèle supervisé, dans un contexte physique tangible.</p>
             </div>
 
             <div class="card">
               <div class="concept-icon">
                 <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
               </div>
-              <h3 style="font-family:var(--font-serif);font-size:1.0625rem;color:var(--c-dark);margin-bottom:.5rem;" data-i18n="about.a4_title">Caractérisation de matériaux</h3>
-              <p style="font-size:.875rem;color:var(--c-text-muted);line-height:1.7;">Extension possible : classifier le type de matériau d'une plaque à partir de ses motifs de résonance, sans mesure invasive.</p>
+              <h3 class="about-h3-serif" data-i18n="about.a4_title">Caractérisation de matériaux</h3>
+              <p class="about-small" data-i18n="about.a4_desc">Extension possible : classer le matériau d'une plaque à partir de ses motifs de résonance, sans mesure invasive.</p>
             </div>
           </div>
         </section>
 
         <!-- PROTOTYPE STATUS -->
         <section id="prototype" class="about-section slide-up" aria-labelledby="proto-title">
-          <div class="section-eyebrow" data-i18n="about.proto_eyebrow">7. Statut actuel</div>
+          <div class="section-eyebrow" data-i18n="about.proto_eyebrow">8. Statut actuel</div>
           <h2 id="proto-title" class="section-title" data-i18n="about.proto_title">Statut du prototype</h2>
 
           <div style="display:flex;flex-direction:column;gap:1rem;">
             <div class="flex items-center gap-3">
-              <span style="width:24px;height:24px;border-radius:50%;background:#22c55e;display:flex;align-items:center;justify-content:center;flex-shrink:0;" aria-hidden="true">
-                <svg width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <span style="font-size:.9375rem;color:var(--c-text);" data-i18n="about.proto_done1">Interface web complète (accueil, analyseur, données, expérience, à propos)</span>
+              <span class="proto-dot proto-dot-done" aria-hidden="true"><svg width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="proto-text" data-i18n="about.proto_done1">Interface web complète (accueil, analyseur, données, expérience, à propos)</span>
             </div>
             <div class="flex items-center gap-3">
-              <span style="width:24px;height:24px;border-radius:50%;background:#22c55e;display:flex;align-items:center;justify-content:center;flex-shrink:0;" aria-hidden="true">
-                <svg width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <span style="font-size:.9375rem;color:var(--c-text);" data-i18n="about.proto_done2">Pipeline de prédiction modulaire (import image, caméra, prétraitement, résultat)</span>
+              <span class="proto-dot proto-dot-done" aria-hidden="true"><svg width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="proto-text" data-i18n="about.proto_done2">Pipeline de prédiction modulaire (import image, caméra, prétraitement, résultat)</span>
             </div>
             <div class="flex items-center gap-3">
-              <span style="width:24px;height:24px;border-radius:50%;background:#22c55e;display:flex;align-items:center;justify-content:center;flex-shrink:0;" aria-hidden="true">
-                <svg width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <span style="font-size:.9375rem;color:var(--c-text);" data-i18n="about.proto_done3">Service de prédiction relié à l'API d'inférence, avec prétraitement déterministe côté serveur</span>
+              <span class="proto-dot proto-dot-done" aria-hidden="true"><svg width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="proto-text" data-i18n="about.proto_done3">Service de prédiction relié à l'API d'inférence, avec prétraitement déterministe côté serveur</span>
             </div>
             <div class="flex items-center gap-3">
-              <span style="width:24px;height:24px;border-radius:50%;background:#22c55e;display:flex;align-items:center;justify-content:center;flex-shrink:0;" aria-hidden="true">
-                <svg width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <span style="font-size:.9375rem;color:var(--c-text);" data-i18n="about.proto_done4">Visualisation mathématique des motifs de Chladni (canvas)</span>
+              <span class="proto-dot proto-dot-done" aria-hidden="true"><svg width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="proto-text" data-i18n="about.proto_done4">Visualisation mathématique des motifs de Chladni (canvas)</span>
             </div>
             <div class="flex items-center gap-3">
-              <span style="width:24px;height:24px;border-radius:50%;background:#f59e0b;display:flex;align-items:center;justify-content:center;flex-shrink:0;" aria-hidden="true">
-                <svg width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              </span>
-              <span style="font-size:.9375rem;color:var(--c-text);"><span data-i18n="about.proto_pend1">Collecte d'images expérimentales</span> — <em style="color:var(--c-text-muted);" data-i18n="about.proto_coming">à venir</em></span>
+              <span class="proto-dot proto-dot-done" aria-hidden="true"><svg width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="proto-text" data-i18n="about.proto_done5">Visualiseur des treize étapes de chaque analyse, avec Grad-CAM</span>
             </div>
             <div class="flex items-center gap-3">
-              <span style="width:24px;height:24px;border-radius:50%;background:#f59e0b;display:flex;align-items:center;justify-content:center;flex-shrink:0;" aria-hidden="true">
-                <svg width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              </span>
-              <span style="font-size:.9375rem;color:var(--c-text);"><span data-i18n="about.proto_pend2">Entraînement du modèle CNN</span> — <em style="color:var(--c-text-muted);" data-i18n="about.proto_coming">à venir</em></span>
+              <span class="proto-dot proto-dot-done" aria-hidden="true"><svg width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="proto-text" data-i18n="about.proto_done6">Réseau Wittenberg V1 conçu, entraîné et vérifié sur des images synthétiques</span>
             </div>
             <div class="flex items-center gap-3">
-              <span style="width:24px;height:24px;border-radius:50%;background:#f59e0b;display:flex;align-items:center;justify-content:center;flex-shrink:0;" aria-hidden="true">
-                <svg width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              </span>
-              <span style="font-size:.9375rem;color:var(--c-text);"><span data-i18n="about.proto_pend3">Intégration TensorFlow.js / ONNX dans l'analyseur</span> — <em style="color:var(--c-text-muted);" data-i18n="about.proto_coming">à venir</em></span>
+              <span class="proto-dot proto-dot-pending" aria-hidden="true"><svg width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+              <span class="proto-text"><span data-i18n="about.proto_pend1">Sessions de capture réelles</span> — <em style="color:var(--c-text-muted);" data-i18n="about.proto_coming">à venir</em></span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="proto-dot proto-dot-pending" aria-hidden="true"><svg width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+              <span class="proto-text"><span data-i18n="about.proto_pend2">Entraînement sur les photos réelles et évaluation par session</span> — <em style="color:var(--c-text-muted);" data-i18n="about.proto_coming">à venir</em></span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="proto-dot proto-dot-pending" aria-hidden="true"><svg width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+              <span class="proto-text"><span data-i18n="about.proto_pend3">Séances didactiques et questionnaires avant / après</span> — <em style="color:var(--c-text-muted);" data-i18n="about.proto_coming">à venir</em></span>
             </div>
           </div>
         </section>
@@ -437,7 +446,7 @@
         <div class="footer-logo">
           <img class="imagotype" src="assets/imagotip4-white.svg" alt="" aria-hidden="true">
         </div>
-        <p class="footer-desc" data-i18n="footer.desc">Outil de recherche pour l'identification visuelle de fréquences sonores par analyse de motifs de Chladni.</p>
+        <p class="footer-desc" data-i18n="footer.desc">Outil de recherche qui identifie la fréquence d'un motif de Chladni par apprentissage automatique, et support pour enseigner les ondes à des personnes sans formation en physique.</p>
         <span class="footer-tdr" data-i18n="footer.tdr">Projet TDR — Lycée, 2025–2026</span>
       </div>
       <div class="footer-links">
