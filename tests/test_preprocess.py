@@ -410,8 +410,8 @@ def test_homography_uses_the_calibrated_corners_not_the_frame(
     ],
 )
 def test_roi_of_a_frame_already_at_roi_size_is_an_identity_warp(calib, config):
-    """Pins the destination quad to `[0, size-1]`, not `[0, size]`. The browser side
-    must use the same convention or the parity gate drifts by a sub-pixel shift."""
+    """Pins the destination quad to `[0, size-1]`, not `[0, size]` (docs/03 §2 step 2).
+    The other convention shifts every later stage by a sub-pixel, and silently."""
     config["roi"]["output_size"] = 512
     rng = np.random.default_rng(42)
     frame = np.dstack(

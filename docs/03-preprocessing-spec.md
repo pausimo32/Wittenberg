@@ -89,9 +89,14 @@ Output tensor: `float32[1,128,128,1]`, NHWC.
 ### `preprocess_stages()` — the intermediates
 
 `preprocess_stages(image_rgba, calib, config=None, collect_timings=False)` returns the array
-after **each of steps 1–8**, as a `NamedTuple`: `source` `(H,W,3) uint8`, `roi` `(512,512,3)
-uint8`, `gray` / `clahe` / `blur` / `edges` `(512,512) uint8`, `resized` `(128,128) uint8`,
-`tensor` `(128,128,1) float32`.
+that **enters** the pipeline and the one produced by **each of steps 2–8**, as a `NamedTuple`:
+`source` `(H,W,4) uint8`, `roi` `(512,512,4) uint8`, `gray` / `clahe` / `blur` / `edges`
+`(512,512) uint8`, `resized` `(128,128) uint8`, `tensor` `(128,128,1) float32`.
+
+`source` is step 1's output, not step 1's work: this function does not decode. It is **RGBA,
+four channels** — `imageio.decode` produces RGBA per §5.1 and the function rejects anything
+else — and the warp of step 2 carries all four through, which is why `roi` is RGBA too. Alpha
+is a constant 255 and step 3 discards it.
 
 Steps 1 and 2 are included **for the pipeline viewer** (`docs/05-webapp-spec.md` §8), which shows a
 user what the machine did to their photo. They are also what makes a wrong prediction diagnosable
